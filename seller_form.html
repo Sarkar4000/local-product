@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Product</title>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* PAGE */
+body {
+    min-height: 100vh;
+    background: #f4f8f2;
+    display: flex;
+    justify-content: center;
+}
+
+/* CONTAINER */
+.product-box {
+    width: 100%;
+    max-width: 700px;
+    background: #fff;
+    padding: 60px;
+}
+
+/* HEADER */
+.product-box h1 {
+    color: #163202;
+    margin-bottom: 6px;
+}
+
+.product-box p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 35px;
+}
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* LABEL */
+label {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+/* INPUTS */
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #e6e6e6;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+textarea {
+    resize: none;
+    height: 140px;
+}
+
+/* IMAGE BOX */
+.image-box {
+    background: #e6e6e6;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+button {
+    padding: 16px;
+    background: #163202;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+/* MESSAGE */
+.msg {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .product-box {
+        padding: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="product-box" data-aos="fade-up">
+
+    <h1 data-aos="fade-up" data-aos-delay="100">Add a New Product</h1>
+    <p data-aos="fade-up" data-aos-delay="150">Showcase your local product to buyers across the marketplace</p>
+
+    <form id="productForm" data-aos="fade-up" data-aos-delay="200">
+
+        <label data-aos="fade-up" data-aos-delay="250">Product Title</label>
+        <input type="text" id="title" data-aos="fade-up" data-aos-delay="300">
+
+        <label data-aos="fade-up" data-aos-delay="350">Price</label>
+        <input type="number" id="price" data-aos="fade-up" data-aos-delay="400">
+
+        <label data-aos="fade-up" data-aos-delay="450">Category</label>
+        <select id="category" data-aos="fade-up" data-aos-delay="500">
+            <option value="">Select Category</option>
+            <option>Local Food</option>
+            <option>Handmade</option>
+            <option>Art & Crafts</option>
+            <option>Festival Items</option>
+        </select>
+
+        <label data-aos="fade-up" data-aos-delay="550">Main Product Image</label>
+        <input type="file" id="mainImage" accept="image/*" data-aos="fade-up" data-aos-delay="600">
+
+        <label data-aos="fade-up" data-aos-delay="650">Additional Images (Exactly 4 images required)</label>
+        <div class="image-box" data-aos="fade-up" data-aos-delay="700">
+            <input type="file" id="extraImages" accept="image/*" multiple>
+        </div>
+        <p class="msg" id="imageMsg" data-aos="fade-up" data-aos-delay="750"></p>
+
+        <label data-aos="fade-up" data-aos-delay="800">Description</label>
+        <textarea id="description" data-aos="fade-up" data-aos-delay="850"></textarea>
+
+        <button type="submit" data-aos="zoom-in" data-aos-delay="900">Upload Product</button>
+        <p class="msg" id="msg" data-aos="fade-up" data-aos-delay="950"></p>
+
+    </form>
+
+</div>
+
+
+<script>
+document.getElementById("productForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let title = document.getElementById("title").value.trim();
+    let price = document.getElementById("price").value.trim();
+    let category = document.getElementById("category").value;
+    let desc = document.getElementById("description").value.trim();
+    let extraImages = document.getElementById("extraImages").files;
+
+    let msg = document.getElementById("msg");
+    let imageMsg = document.getElementById("imageMsg");
+
+    msg.textContent = "";
+    imageMsg.textContent = "";
+
+    if(title === "" || price === "" || category === "" || desc === ""){
+        msg.style.color = "red";
+        msg.textContent = "All fields are required.";
+        return;
+    }
+
+    if(extraImages.length !== 4){
+        imageMsg.style.color = "red";
+        imageMsg.textContent = "Please upload exactly 4 additional images.";
+        return;
+    }
+
+    msg.style.color = "green";
+    msg.textContent = "Product uploaded successfully (demo).";
+});
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    easing: "ease-in-out",
+    once: true
+  });
+</script>
+
+
+</body>
+</html>

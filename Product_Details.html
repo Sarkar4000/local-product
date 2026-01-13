@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Product Details</title>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+/* --------- GLOBAL RESET --------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #f4f8f2;
+    color: #222;
+    line-height: 1.4;
+}
+
+/* --------- MAIN PRODUCT SECTION --------- */
+.product-page {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 20px;
+}
+
+/* top two-column layout */
+.product-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* left: image gallery */
+.gallery {
+    flex: 1 1 400px;
+    max-width: 600px;
+}
+
+.main-image {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.main-image img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    height: 450px;
+}
+
+.thumb-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.thumb-row img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.thumb-row img.active,
+.thumb-row img:hover {
+    border-color: #558632;
+}
+.thumb-row img:hover{
+    transform: translateY(-2px);
+}
+
+/* right: product info */
+.info {
+    flex: 1 1 300px;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info h1 {
+    font-size: 28px;
+    color: #163202;
+}
+
+.info .category {
+    font-size: 14px;
+    color: #555;
+}
+
+.info .price {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0b3d14;
+}
+
+.info .seller {
+    font-size: 14px;
+    color: #444;
+}
+
+.info .rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+.info .rating .stars {
+    display: flex;
+    gap: 4px;
+    font-size: 18px;
+    color: #f5b50a;
+}
+
+.info .qty-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info .qty-row button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: #558632;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+.info .qty-row button:hover{
+    background: #3d5a23;
+    transform: scale(1.06);
+}
+.info .qty-row span {
+    min-width: 36px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* primary action buttons */
+.info .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.info .actions button {
+    flex: 1 1 140px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+.info .actions button:hover{
+    transform: translateY(-2px);
+}
+.info .actions .buy-btn {
+    background: #16a085;
+}
+.info .actions .buy-btn:hover { background: #13876d; }
+.info .actions .cart-btn {
+    background: #2c3e50;
+}
+.info .actions .cart-btn:hover { background: #1f2a33; }
+
+/* description */
+.description {
+    font-size: 15px;
+    color: #444;
+    margin-top: 8px;
+}
+
+/* --------- RATINGS & REVIEWS --------- */
+.reviews-section {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.reviews-section h2 {
+    font-size: 28px;
+    color: #163202;
+    margin-bottom: 12px;
+}
+
+/* summary row */
+.summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+/* big average rating */
+.avg-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 160px;
+    background: #fff;
+    padding: 18px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* rating button stars */
+.rating-buttons {
+    display: flex;
+    gap: 6px;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.rating-buttons span {
+    color: #ccc;
+    transition: color 0.2s, transform 0.15s;
+}
+
+.rating-buttons span:hover {
+    transform: scale(1.2);
+}
+
+/* active stars */
+.rating-buttons span.active {
+    color: #f5b50a;
+}
+
+.avg-rating .number {
+    font-size: 44px;
+    font-weight: bold;
+    color: #163202;
+}
+
+/* submit review */
+.submit-review {
+    flex: 1 1 360px;
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.submit-review textarea {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: none;
+    font-family: inherit;
+    min-height: 46px;
+}
+
+.submit-review button {
+    padding: 10px 16px;
+    border: none;
+    background: #558632;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 8px;
+    min-width: 92px;
+}
+.submit-review button:hover { background: #3d5a23; }
+
+/* recent comments */
+.comments-list {
+    margin-top: 22px;
+    display: grid;
+    gap: 14px;
+}
+
+/* ✅ FIXED: better comment layout */
+.comment-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.comment-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.left-meta{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* simple avatar */
+.avatar{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e7efe0;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    color: #163202;
+    flex: 0 0 auto;
+}
+
+.name-stars{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.name-stars .name{
+    font-size: 14px;
+    font-weight: bold;
+    color: #163202;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+
+.name-stars .stars{
+    font-size: 15px;
+    color: #f5b50a;
+    letter-spacing: 1px;
+}
+
+.comment-date{
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.comment-item .text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.55;
+}
+
+/* --------- RELATED PRODUCTS --------- */
+.related-section {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+.related-section h2 {
+    font-size: 26px;
+    color: #163202;
+    margin-bottom: 24px;
+}
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 20px;
+}
+.related-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.related-item:hover { transform: translateY(-6px); }
+.related-item img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+.related-item .info {
+    padding: 10px;
+    font-size: 14px;
+    color: #333;
+}
+.related-item .info .title {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.related-item .info .price {
+    color: #0b3d14;
+}
+.related-item .info .seller {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* --------- RESPONSIVE --------- */
+@media (max-width: 900px) {
+    .product-top { flex-direction: column; }
+    .gallery, .info { width: 100%; max-width: none; }
+    .main-image img { height: auto; }
+    .submit-review{ flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="product-page" data-aos="fade-up">
+
+    <!-- top section -->
+    <div class="product-top" data-aos="fade-up">
+        <!-- gallery -->
+        <div class="gallery" data-aos="fade-right" data-aos-delay="100">
+            <div class="main-image" data-aos="zoom-in">
+                <img id="mainImg" src="a1.jpg" alt="Main product image">
+            </div>
+            <div class="thumb-row">
+                <img src="a1.jpg" alt="thumb1" class="active" data-aos="zoom-in" data-aos-delay="150">
+                <img src="s3.webp" alt="thumb2" data-aos="zoom-in" data-aos-delay="200">
+                <img src="s5.webp" alt="thumb3" data-aos="zoom-in" data-aos-delay="250">
+                <img src="a1.jpg" alt="thumb4" data-aos="zoom-in" data-aos-delay="300">
+            </div>
+        </div>
+
+        <!-- info -->
+        <div class="info" data-aos="fade-left" data-aos-delay="200">
+            <h1 data-aos="fade-up" data-aos-delay="250">Dry Food</h1>
+            <div class="category" data-aos="fade-up" data-aos-delay="300">Category: Local Food</div>
+            <div class="price" data-aos="fade-up" data-aos-delay="350">Rs 2000</div>
+            <div class="seller" data-aos="fade-up" data-aos-delay="400">Seller: Ram Lal</div>
+
+            <div class="rating" data-aos="fade-up" data-aos-delay="450">
+                <div class="stars" id="topStars"></div>
+                <span id="topRatingText">(4.7)</span>
+            </div>
+
+            <!-- quantity -->
+            <div class="qty-row" data-aos="fade-up" data-aos-delay="500">
+                <button id="qtyDec">−</button>
+                <span id="qtyVal">1</span>
+                <button id="qtyInc">+</button>
+            </div>
+
+            <!-- actions -->
+            <div class="actions">
+                <button class="buy-btn" data-aos="zoom-in" data-aos-delay="550">Buy now</button>
+                <button class="cart-btn" data-aos="zoom-in" data-aos-delay="600">Add to cart</button>
+            </div>
+
+            <!-- description piece -->
+            <div class="description" data-aos="fade-up" data-aos-delay="650">
+                Local dry foods made with traditional ingredients—great for travel, festivals, and quick snacks.
+                Freshly packed and easy to store.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- --------- Ratings & Comments --------- -->
+<div class="reviews-section" data-aos="fade-up" data-aos-delay="700">
+    <h2 data-aos="fade-up" data-aos-delay="750">Ratings & Reviews</h2>
+
+    <div class="summary-row" data-aos="fade-up" data-aos-delay="800">
+
+        <!-- average rating -->
+        <div class="avg-rating" data-aos="fade-right" data-aos-delay="850">
+            <div class="number" id="avgNum">4.7</div>
+
+            <div class="rating-buttons" id="ratingButtons" title="Select your rating">
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+            </div>
+
+            <div style="font-size:14px;color:#555;">Tap stars to rate</div>
+        </div>
+
+        <!-- submit review -->
+        <div class="submit-review" data-aos="fade-up" data-aos-delay="950">
+            <textarea id="newComment" placeholder="Write your review..." rows="2"></textarea>
+            <button id="submitReview">Send</button>
+        </div>
+    </div>
+
+    <!-- recent comments -->
+    <div class="comments-list" id="commentsList" data-aos="fade-up" data-aos-delay="1000"></div>
+</div>
+
+<!-- --------- Related Products --------- -->
+<div class="related-section" data-aos="fade-up" data-aos-delay="1050">
+    <h2 data-aos="fade-up" data-aos-delay="1100">You may like</h2>
+    <div class="related-grid" id="relatedGrid">
+        <!-- 8 items now -->
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1150">
+            <img src="a1.jpg" alt="rel">
+            <div class="info">
+                <div class="title">Gundruk Pack</div>
+                <div class="price">Rs. 450</div>
+                <div class="seller">Seller: Suman</div>
+            </div>
+        </div>
+
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1200">
+            <img src="s3.webp" alt="rel">
+            <div class="info">
+                <div class="title">Sel Roti Mix</div>
+                <div class="price">Rs. 320</div>
+                <div class="seller">Seller: Maya</div>
+            </div>
+        </div>
+
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1250">
+            <img src="s5.webp" alt="rel">
+            <div class="info">
+                <div class="title">Chiura (Beaten Rice)</div>
+                <div class="price">Rs. 260</div>
+                <div class="seller">Seller: Krishna</div>
+            </div>
+        </div>
+
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1300">
+            <img src="a1.jpg" alt="rel">
+            <div class="info">
+                <div class="title">Achar Combo</div>
+                <div class="price">Rs. 540</div>
+                <div class="seller">Seller: Anu</div>
+            </div>
+        </div>
+
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1350">
+            <img src="s3.webp" alt="rel">
+            <div class="info">
+                <div class="title">Masala Powder Set</div>
+                <div class="price">Rs. 390</div>
+                <div class="seller">Seller: Bikash</div>
+            </div>
+        </div>
+
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1400">
+            <img src="s5.webp" alt="rel">
+            <div class="info">
+                <div class="title">Dry Fruits Pack</div>
+                <div class="price">Rs. 850</div>
+                <div class="seller">Seller: Rina</div>
+            </div>
+        </div>
+
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1450">
+            <img src="a1.jpg" alt="rel">
+            <div class="info">
+                <div class="title">Honey (Local)</div>
+                <div class="price">Rs. 700</div>
+                <div class="seller">Seller: Prem</div>
+            </div>
+        </div>
+
+        <div class="related-item" data-aos="zoom-in" data-aos-delay="1500">
+            <img src="s3.webp" alt="rel">
+            <div class="info">
+                <div class="title">Dhido Flour</div>
+                <div class="price">Rs. 420</div>
+                <div class="seller">Seller: Sarita</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ---------- IMAGE GALLERY SWITCH ---------- */
+const mainImg = document.getElementById('mainImg');
+const thumbs = document.querySelectorAll('.thumb-row img');
+
+thumbs.forEach(t => {
+    t.addEventListener('click', () => {
+        const src = t.getAttribute('src');
+        mainImg.setAttribute('src', src);
+        thumbs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+    });
+});
+
+/* ---------- STAR RENDERING ---------- */
+function renderStars(container, value, max=5){
+    const rounded = Math.round(value);
+    let starsHTML = '';
+    for(let i=1;i<=max;i++){
+        starsHTML += (i <= rounded) ? '★' : '☆';
+    }
+    container.innerText = starsHTML;
+}
+
+/* ✅ render top stars */
+const topStars = document.getElementById('topStars');
+renderStars(topStars, 5); // visually 5 stars for product view (change if you want)
+document.getElementById('topRatingText').innerText = "(4.7)";
+
+/* ---------- QUANTITY BUTTONS ---------- */
+const qtyVal = document.getElementById('qtyVal');
+document.getElementById('qtyInc').addEventListener('click', () => {
+    qtyVal.innerText = Number(qtyVal.innerText) + 1;
+});
+document.getElementById('qtyDec').addEventListener('click', () => {
+    let v = Number(qtyVal.innerText);
+    if(v>1) qtyVal.innerText = v-1;
+});
+
+/* ---------- RATING BUTTON LOGIC ---------- */
+const ratingBtns = document.querySelectorAll('#ratingButtons span');
+const avgNum = document.getElementById('avgNum');
+
+let selectedRating = 5; // ✅ user selected rating for new comment
+
+function updateStars(value) {
+    ratingBtns.forEach(star => {
+        star.classList.toggle('active', Number(star.dataset.value) <= value);
+    });
+}
+updateStars(selectedRating);
+
+ratingBtns.forEach(star => {
+    star.addEventListener('click', () => {
+        selectedRating = Number(star.dataset.value);
+        avgNum.innerText = selectedRating.toFixed(1);
+        updateStars(selectedRating);
+    });
+});
+
+/* ---------- COMMENTS ---------- */
+const commentsList = document.getElementById('commentsList');
+
+// sample comments (better text)
+let comments = [
+    { user:'Ram', stars:5, text:'Very fresh and tasty. Packing was clean!', date:'12/06/2025' },
+    { user:'Sita', stars:4, text:'Good quality. Delivery was a bit late but product is nice.', date:'11/06/2025' },
+    { user:'Hari', stars:5, text:'Loved it! Will order again.', date:'10/06/2025' },
+];
+
+function initials(name){
+    return name.trim().split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+}
+
+function addComment(c){
+    const div = document.createElement('div');
+    div.className = 'comment-item';
+    div.innerHTML = `
+        <div class="comment-head">
+            <div class="left-meta">
+                <div class="avatar">${initials(c.user)}</div>
+                <div class="name-stars">
+                    <div class="name">${c.user}</div>
+                    <div class="stars">${'★'.repeat(c.stars) + '☆'.repeat(5-c.stars)}</div>
+                </div>
+            </div>
+            <div class="comment-date">${c.date}</div>
+        </div>
+        <div class="text">${c.text}</div>
+    `;
+    commentsList.prepend(div);
+}
+
+comments.forEach(addComment);
+
+document.getElementById('submitReview').addEventListener('click', () => {
+    const input = document.getElementById('newComment');
+    const text = input.value.trim();
+    if(!text) return;
+
+    const today = new Date().toLocaleDateString('en-GB'); // dd/mm/yyyy
+    const newC = { user:'You', stars: selectedRating, text, date: today };
+    addComment(newC);
+
+    input.value = '';
+});
+</script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+    duration: 800,
+    easing: "ease-in-out",
+    once: true
+});
+</script>
+
+</body>
+</html>

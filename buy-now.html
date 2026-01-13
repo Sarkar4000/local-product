@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Buy Now</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#f4f8f2;color:#222;}
+.container{max-width:900px;margin:30px auto;padding:0 16px;}
+
+.top{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:15px;
+}
+h1{color:#163202;}
+
+.btn{
+  border:none;cursor:pointer;border-radius:8px;padding:10px 14px;
+  background:#558632;color:#fff;font-size:14px;
+}
+.btn:hover{background:#163202;}
+.btn.secondary{background:#2c3e50;}
+.btn.secondary:hover{background:#1f2a33;}
+.btn.buy{background:#16a085;}
+.btn.buy:hover{background:#13876d;}
+
+.box{
+  background:#fff;border-radius:12px;padding:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.item{
+  display:grid;
+  grid-template-columns: 28px 70px 1fr auto;
+  gap:12px;align-items:center;
+  padding:10px;border:1px solid #eee;border-radius:10px;
+  margin-bottom:10px;
+}
+.item img{width:70px;height:55px;object-fit:cover;border-radius:8px;}
+.title{font-weight:700;color:#163202;}
+.meta{font-size:13px;color:#666;margin-top:3px;}
+.price{font-weight:700;color:#0b3d14;}
+
+.hr{height:1px;background:#eee;margin:14px 0;}
+
+.total{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;
+}
+.total b{color:#163202;}
+.big{font-size:18px;font-weight:800;color:#163202;}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.form input,.form textarea,.form select{
+  width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;outline:none;
+}
+.form textarea{grid-column:1/-1;min-height:80px;resize:vertical;}
+.form .full{grid-column:1/-1;}
+
+.empty{padding:25px;text-align:center;color:#666;}
+@media(max-width:600px){
+  .form{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="top">
+    <h1>Checkout</h1>
+    <button class="btn secondary" onclick="goBack()">← Back to Cart</button>
+  </div>
+
+  <div class="box">
+
+    <div id="list"></div>
+
+    <div class="hr"></div>
+
+    <div class="total">
+      <div>
+        Selected: <b id="count">0</b> items
+      </div>
+      <div class="big">
+        Rs. <span id="total">0</span>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="form">
+      <input id="name" type="text" placeholder="Full Name" />
+      <input id="phone" type="text" placeholder="Phone (+977...)" />
+      <select id="payment" class="full">
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="eSewa">eSewa</option>
+        <option value="Khalti">Khalti</option>
+      </select>
+      <textarea id="address" placeholder="Delivery Address..." class="full"></textarea>
+      <button class="btn buy full" onclick="placeOrder()">Place Order</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const CART_KEY = "cart";
+
+function getCart(){
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveCart(cart){
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function render(){
+  const cart = getCart();
+  const list = document.getElementById("list");
+
+  if(cart.length === 0){
+    list.innerHTML = `<div class="empty">Your cart is empty.</div>`;
+    updateTotal();
+    return;
+  }
+
+  list.innerHTML = cart.map(item => {
+    const line = item.price * item.qty;
+    return `
+      <div class="item">
+        <input class="pick" type="checkbox" data-id="${item.id}" checked onchange="updateTotal()"/>
+        <img src="${item.image}" alt="">
+        <div>
+          <div class="title">${item.title}</div>
+          <div class="meta">Qty: ${item.qty} | Seller: ${item.seller || "-"}</div>
+        </div>
+        <div class="price">Rs. ${line}</div>
+      </div>
+    `;
+  }).join("");
+
+  updateTotal();
+}
+
+function selectedIds(){
+  return Array.from(document.querySelectorAll(".pick:checked"))
+    .map(cb => String(cb.dataset.id));
+}
+
+function updateTotal(){
+  const cart = getCart();
+  const selected = new Set(selectedIds());
+
+  let count = 0;
+  let total = 0;
+
+  cart.forEach(item => {
+    if(selected.has(String(item.id))){
+      count += item.qty;
+      total += item.price * item.qty;
+    }
+  });
+
+  document.getElementById("count").textContent = count;
+  document.getElementById("total").textContent = total;
+}
+
+function placeOrder(){
+  const cart = getCart();
+  const selected = new Set(selectedIds());
+
+  if(cart.length === 0) return alert("Cart is empty!");
+  if(selected.size === 0) return alert("Select at least 1 product.");
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const payment = document.getElementById("payment").value;
+
+  if(!name || !phone || !address) return alert("Fill Name, Phone, Address.");
+
+  // total for selected
+  let items = 0, total = 0;
+  cart.forEach(item => {
+    if(selected.has(String(item.id))){
+      items += item.qty;
+      total += item.price * item.qty;
+    }
+  });
+
+  alert(`✅ Order Placed!\n\nName: ${name}\nPhone: ${phone}\nPayment: ${payment}\n\nItems: ${items}\nTotal: Rs. ${total}`);
+
+  // remove only selected from cart
+  const remaining = cart.filter(item => !selected.has(String(item.id)));
+  saveCart(remaining);
+
+  window.location.href = "cart.html";
+}
+
+function goBack(){
+  window.location.href = "cart.html";
+}
+
+render();
+</script>
+
+</body>
+</html>

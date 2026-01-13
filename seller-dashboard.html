@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Seller Dashboard</title>
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#f4f8f2;color:#222;}
+a{text-decoration:none;color:inherit}
+
+/* ===== LAYOUT ===== */
+.page{
+  padding:20px; /* no navbar now */
+  display:grid;
+  grid-template-columns:240px 1fr;
+  min-height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  background:#efefef;
+  padding:16px 14px;
+  border-right:1px solid #e2e2e2;
+}
+.side-title{font-weight:800;color:#163202;margin:8px 8px 12px;}
+.side a{
+  display:block;padding:11px 12px;border-radius:10px;margin:6px 0;
+  color:#111;font-size:14px;
+}
+.side a.active{background:#163202;color:#fff;}
+.side a:hover{background:#dfe7d8;}
+.side small{display:block;color:#666;margin:12px 8px 6px;}
+
+/* ===== MAIN ===== */
+.main{padding:16px 18px 30px;}
+.toprow{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:10px;
+}
+.h1{font-size:18px;font-weight:800;color:#163202;}
+.profile{
+  display:flex;align-items:center;gap:10px;
+}
+.avatar{
+  width:34px;height:34px;border-radius:50%;background:#111;color:#fff;
+  display:grid;place-items:center;font-weight:800;
+}
+.pmeta{font-size:12px;color:#444;line-height:1.3}
+.pmeta b{display:block;color:#111}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;margin-top:10px;
+}
+.stat{
+  background:#fff;border-radius:12px;padding:14px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.stat .t{font-size:12px;color:#666}
+.stat .v{font-size:18px;font-weight:800;color:#111;margin-top:4px}
+.stat .grow{font-size:12px;color:#19a84d;font-weight:700}
+
+/* ===== CONTENT GRID ===== */
+.content{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:12px;
+}
+.panel{
+  background:#fff;border-radius:12px;padding:14px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.panel:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(0,0,0,0.12);
+}
+.panel h3{font-size:14px;color:#163202;margin-bottom:10px}
+.panel .row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+select{
+  padding:7px 10px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  outline:none;
+  background:#fff;
+}
+
+/* charts */
+canvas{width:100%;height:280px;display:block}
+
+/* ===== TABLE + TOP SELLING ===== */
+.bottom{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:12px;
+}
+.table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  font-size:13px;
+}
+.table th{
+  text-align:left;
+  background:#163202;color:#fff;
+  padding:10px;border-radius:10px;
+}
+.table th:first-child{border-top-left-radius:10px}
+.table th:last-child{border-top-right-radius:10px}
+.table td{
+  padding:10px;border-bottom:1px solid #eee;vertical-align:top;
+}
+.badge{
+  display:inline-block;padding:4px 10px;border-radius:999px;
+  font-size:12px;color:#fff;background:#2c3e50;
+}
+.badge.ok{background:#16a085}
+.badge.pending{background:#2c3e50}
+.btn{
+  border:none;cursor:pointer;border-radius:10px;
+  padding:8px 10px;font-size:12px;
+  background:#558632;color:#fff;
+}
+.btn:hover{background:#163202}
+.btn.danger{background:#c0392b}
+.btn.danger:hover{background:#922b21}
+.btn.secondary{background:#2c3e50}
+.btn.secondary:hover{background:#1f2a33}
+.actionLink{color:#3b5cff;font-size:12px;cursor:pointer}
+.actionLink:hover{text-decoration:underline}
+
+/* Top selling list */
+.sellItem{
+  display:flex;gap:10px;align-items:center;
+  padding:10px 0;border-bottom:1px solid #eee;
+}
+.thumb{
+  width:44px;height:34px;border-radius:8px;background:#e8eee3;
+  border:1px solid #eee;object-fit:cover;
+}
+.sellItem .name{font-size:13px;font-weight:700;color:#111}
+.sellItem .sub{font-size:12px;color:#666;margin-top:2px}
+.sellItem .right{margin-left:auto;text-align:right}
+.sellItem .right .p{font-size:12px;color:#163202;font-weight:800}
+
+/* ===== ADD PRODUCT FORM ===== */
+.product-box{
+  width:100%;
+  max-width:700px;
+  background:#fff;
+  padding:40px 10px 10px 10px; /* inside panel so less padding */
+  margin:0 auto;
+}
+.product-box h1{
+  color:#163202;
+  margin-bottom:6px;
+}
+.product-box p{
+  font-size:14px;
+  color:#666;
+  margin-bottom:25px;
+}
+.product-box form{
+  display:flex;
+  flex-direction:column;
+}
+.product-box label{
+  font-size:13px;
+  margin-bottom:6px;
+}
+.product-box input,
+.product-box select,
+.product-box textarea{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:none;
+  background:#e6e6e6;
+  font-size:14px;
+  margin-bottom:20px;
+}
+.product-box textarea{
+  resize:none;
+  height:140px;
+}
+.product-box .image-box{
+  background:#e6e6e6;
+  padding:16px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.product-box button{
+  padding:16px;
+  background:#163202;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+  margin-top:20px;
+}
+.product-box .msg{
+  font-size:14px;
+  margin-top:12px;
+}
+
+/* Notifications list */
+.notifyItem{
+  padding:10px 0;
+  border-bottom:1px solid #eee;
+  font-size:13px;
+}
+.notifyItem strong{color:#163202;}
+.notifyMeta{
+  font-size:11px;
+  color:#666;
+  margin-top:4px;
+}
+
+/* responsive */
+@media(max-width:980px){
+  .page{grid-template-columns:1fr}
+  .sidebar{border-right:none;border-bottom:1px solid #e2e2e2}
+  .stats{grid-template-columns:1fr}
+  .content{grid-template-columns:1fr}
+  .bottom{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="side-title">Overview</div>
+    <div class="side">
+      <a href="#" class="active" data-tab="overview">Overview</a>
+      <a href="#" data-tab="products">Products</a>
+      <a href="#" data-tab="orders">Orders</a>
+      <a href="#" data-tab="settings">Setting</a>
+      <a href="#" data-tab="notify">Notifications</a>
+      <a href="#" data-tab="help">Help & Support</a>
+
+      <small>Seller</small>
+      <a href="#" data-tab="addProduct">+ Add new product</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="toprow">
+      <div class="h1" id="pageTitle">Overview</div>
+      <div class="profile">
+        <div class="avatar" id="ava">S</div>
+        <div class="pmeta">
+          <b id="sellerName">seller</b>
+          <span id="sellerEmail">seller@email.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ OVERVIEW SECTION ============ -->
+    <div id="overviewSection" class="section-view">
+      <!-- STATS -->
+      <section class="stats" id="statsRow">
+        <div class="stat">
+          <div>
+            <div class="t">Total orders</div>
+            <div class="v" id="statViews">0</div>
+          </div>
+          <div class="grow">+ 5.9%</div>
+        </div>
+        <div class="stat">
+          <div>
+            <div class="t">Total Goods</div>
+            <div class="v" id="statGoods">0</div>
+          </div>
+          <div class="grow">+ 5.9%</div>
+        </div>
+        <div class="stat">
+          <div>
+            <div class="t">Total goods Sold</div>
+            <div class="v" id="statSold">0</div>
+          </div>
+          <div class="grow">+ 5.9%</div>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="content" id="overviewPanels">
+        <!-- Summary Sales -->
+        <div class="panel">
+          <div class="row">
+            <h3>Summary Sales</h3>
+            <select id="salesRange">
+              <option value="month">Month</option>
+              <option value="week">Week</option>
+            </select>
+          </div>
+          <canvas id="lineChart" width="900" height="280"></canvas>
+        </div>
+
+        <!-- Category Performance -->
+        <div class="panel">
+          <h3>Category Performance</h3>
+          <canvas id="pieChart" width="600" height="280"></canvas>
+        </div>
+      </section>
+
+      <!-- TABLE + TOP SELLING -->
+      <section class="bottom" id="bottomArea">
+        <div class="panel" data-aos="fade-up" data-aos-delay="150">
+          <div class="row">
+            <h3>Product list</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn secondary" id="demoBtn">Add Demo Data</button>
+              <button class="btn" id="goAdd">+ Add</button>
+            </div>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width:28%;">Product</th>
+                <th style="width:14%;">Price</th>
+                <th style="width:20%;">Category</th>
+                <th>Status</th>
+                <th style="width:14%;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel" data-aos="fade-up" data-aos-delay="250">
+          <div class="row">
+            <h3>Top selling product</h3>
+            <button class="btn secondary" id="showAllTop">All the products</button>
+          </div>
+          <div id="topSellingList" style="margin-top:10px;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ PRODUCTS SECTION ============ -->
+    <section id="productsSection" class="section-view" style="display:none;margin-top:12px;">
+      <div class="panel">
+        <div class="row">
+          <h3>All Products</h3>
+          <button class="btn" id="goAddFromProducts">+ Add new product</button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:28%;">Product</th>
+              <th style="width:14%;">Price</th>
+              <th style="width:20%;">Category</th>
+              <th>Status</th>
+              <th style="width:14%;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ ORDERS SECTION ============ -->
+    <section id="ordersSection" class="section-view" style="display:none;margin-top:12px;">
+      <div class="panel">
+        <div class="row">
+          <h3>Orders</h3>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:16%;">Order ID</th>
+              <th style="width:22%;">Customer</th>
+              <th style="width:16%;">Date</th>
+              <th style="width:18%;">Total</th>
+              <th style="width:18%;">Status</th>
+              <th>Comment</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ NOTIFICATIONS SECTION ============ -->
+    <section id="notifySection" class="section-view" style="display:none;margin-top:12px;">
+      <div class="panel">
+        <div class="row">
+          <h3>Notifications</h3>
+        </div>
+        <div id="notifyList"></div>
+      </div>
+    </section>
+
+    <!-- ADD PRODUCT (seller_form integrated) -->
+    <section class="panel" id="addProductPanel" style="display:none;margin-top:12px;">
+      <div class="product-box" data-aos="fade-up">
+
+        <h1 data-aos="fade-up" data-aos-delay="100">Add a New Product</h1>
+        <p data-aos="fade-up" data-aos-delay="150">
+          Showcase your local product to buyers across the marketplace
+        </p>
+
+        <form id="productForm" data-aos="fade-up" data-aos-delay="200">
+
+          <label data-aos="fade-up" data-aos-delay="250">Product Title</label>
+          <input type="text" id="title" data-aos="fade-up" data-aos-delay="300">
+
+          <label data-aos="fade-up" data-aos-delay="350">Price</label>
+          <input type="number" id="price" data-aos="fade-up" data-aos-delay="400">
+
+          <label data-aos="fade-up" data-aos-delay="450">Category</label>
+          <select id="category" data-aos="fade-up" data-aos-delay="500">
+            <option value="">Select Category</option>
+            <option>Local Food</option>
+            <option>Handmade</option>
+            <option>Art & Crafts</option>
+            <option>Festival Items</option>
+          </select>
+
+          <label data-aos="fade-up" data-aos-delay="550">Main Product Image</label>
+          <input type="file" id="mainImage" accept="image/*" data-aos="fade-up" data-aos-delay="600">
+
+          <label data-aos="fade-up" data-aos-delay="650">Additional Images (Exactly 4 images required)</label>
+          <div class="image-box" data-aos="fade-up" data-aos-delay="700">
+            <input type="file" id="extraImages" accept="image/*" multiple>
+          </div>
+          <p class="msg" id="imageMsg" data-aos="fade-up" data-aos-delay="750"></p>
+
+          <label data-aos="fade-up" data-aos-delay="800">Description</label>
+          <textarea id="description" data-aos="fade-up" data-aos-delay="850"></textarea>
+
+          <button type="submit" data-aos="zoom-in" data-aos-delay="900">Upload Product</button>
+          <p class="msg" id="msg" data-aos="fade-up" data-aos-delay="950"></p>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* =========================
+  AUTH (demo-safe)
+========================= */
+/* =========================
+  AUTH (demo-safe)
+========================= */
+const CURRENT_KEY = "currentUser";
+function getCurrentUser(){
+  try { return JSON.parse(localStorage.getItem(CURRENT_KEY) || "null"); }
+  catch(e){ return null; }
+}
+function setCurrentUser(u){
+  localStorage.setItem(CURRENT_KEY, JSON.stringify(u));
+}
+
+let me = getCurrentUser();
+
+// For this dashboard, always force a seller user so page opens
+if(!me || me.role !== "seller"){
+  me = { name:"ramlaal", email:"ramlaal123@gmail.com", role:"seller" };
+  setCurrentUser(me);
+}
+
+document.getElementById("sellerName").textContent = me.name || "Seller";
+document.getElementById("sellerEmail").textContent = me.email || "";
+document.getElementById("ava").textContent = (me.name || "S").trim()[0].toUpperCase();
+
+/* =========================
+  STORAGE
+========================= */
+const PRODUCTS_KEY = "products";
+const ORDERS_KEY   = "orders";
+
+function getProducts(){
+  try { return JSON.parse(localStorage.getItem(PRODUCTS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveProducts(list){
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(list));
+}
+function getOrders(){
+  try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveOrders(list){
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+}
+
+/* =========================
+  DEMO DATA
+========================= */
+function seedDemo(){
+  const products = getProducts();
+  const orders = getOrders();
+
+  if(products.length === 0){
+    saveProducts([
+      {id:1,sellerEmail:me.email,title:"iphone",price:20000,category:"accessories",stock:12,image:"a1.jpg",sold:5,views:300,uploadDate:"04/07/2024"},
+      {id:2,sellerEmail:me.email,title:"Organic Honey",price:850,category:"local-food",stock:30,image:"a1.jpg",sold:12,views:546,uploadDate:"05/07/2024"},
+      {id:3,sellerEmail:me.email,title:"Handmade Basket",price:1200,category:"handmade",stock:20,image:"s3.webp",sold:9,views:220,uploadDate:"06/07/2024"},
+      {id:4,sellerEmail:me.email,title:"Dry Apple Chips",price:650,category:"local-food",stock:18,image:"s5.webp",sold:15,views:180,uploadDate:"07/07/2024"},
+    ]);
+  }
+
+  if(orders.length === 0){
+    saveOrders([
+      { id:"OD1001", sellerEmail:me.email, customerName:"Sandesh Rana", date:"04/07/2024", total:20000,
+        items:[{title:"iphone", qty:1, price:20000}], comment:"you are handsome", status:"pending" },
+      { id:"OD1002", sellerEmail:me.email, customerName:"xxxxxxx", date:"06/07/2024", total:1700,
+        items:[{title:"Organic Honey", qty:2, price:850}], comment:"fast delivery", status:"delivered" },
+      { id:"OD1003", sellerEmail:me.email, customerName:"xxxxxxx", date:"08/07/2024", total:1200,
+        items:[{title:"Handmade Basket", qty:1, price:1200}], comment:"good quality", status:"processing" },
+    ]);
+  }
+}
+
+/* =========================
+  NAV TABS (sidebar)
+========================= */
+const links = document.querySelectorAll(".side a[data-tab]");
+const sections = document.querySelectorAll(".section-view");
+function showSection(tab){
+  sections.forEach(sec => sec.style.display = "none");
+
+  if(tab === "overview"){
+    document.getElementById("overviewSection").style.display = "block";
+  }else if(tab === "products"){
+    document.getElementById("productsSection").style.display = "block";
+  }else if(tab === "orders"){
+    document.getElementById("ordersSection").style.display = "block";
+  }else if(tab === "notify"){
+    document.getElementById("notifySection").style.display = "block";
+  }else{
+    // default fallback
+    document.getElementById("overviewSection").style.display = "block";
+  }
+}
+
+links.forEach(a=>{
+  a.addEventListener("click",(e)=>{
+    e.preventDefault();
+    links.forEach(x=>x.classList.remove("active"));
+    a.classList.add("active");
+
+    const tab = a.dataset.tab;
+    document.getElementById("pageTitle").textContent = tabLabel(tab);
+
+    const addPanel = document.getElementById("addProductPanel");
+    if(tab === "addProduct"){
+      addPanel.style.display = "block";
+      showSection("overview"); // keep overview in background
+      window.scrollTo({top:999, behavior:"smooth"});
+    }else{
+      addPanel.style.display = "none";
+      showSection(tab);
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+});
+
+function tabLabel(t){
+  const map = {
+    overview:"Overview",
+    products:"Products",
+    orders:"Orders",
+    settings:"Setting",
+    notify:"Notifications",
+    help:"Help & Support",
+    addProduct:"Add new product"
+  };
+  return map[t] || "Overview";
+}
+
+/* =========================
+  STATS + TABLE + TOP SELLING
+========================= */
+function myProducts(){
+  return getProducts().filter(p => p.sellerEmail === me.email);
+}
+function myOrders(){
+  return getOrders().filter(o => o.sellerEmail === me.email);
+}
+
+function renderStats(){
+  const ps = myProducts();
+  const os = myOrders();
+
+  const totalOrders = os.length;  // now counting orders
+  const totalGoods  = ps.length;
+  const totalSold   = ps.reduce((s,p)=> s + Number(p.sold||0), 0);
+
+  document.getElementById("statViews").textContent = totalOrders || 0;
+  document.getElementById("statGoods").textContent = totalGoods || 0;
+  document.getElementById("statSold").textContent  = totalSold  || 0;
+}
+
+function productRowHTML(p){
+  const price = p.price || 0;
+  const category = p.category || "-";
+  const stock = Number(p.stock || 0);
+  const sold = Number(p.sold || 0);
+  const statusBadge = `
+    <span class="badge ${stock > 0 ? 'ok' : 'pending'}">
+      ${stock > 0 ? 'In stock' : 'Out of stock'}
+    </span>
+    <span style="font-size:11px;color:#666;margin-left:6px;">
+      Sold: ${sold}
+    </span>
+  `;
+  return `
+    <tr>
+      <td>${p.title}</td>
+      <td>Rs ${price}</td>
+      <td>${category}</td>
+      <td>${statusBadge}</td>
+      <td>
+        <span class="actionLink" onclick="editProduct('${p.id}')">[edit]</span>
+        <span class="actionLink" onclick="removeProduct('${p.id}')">[remove]</span>
+      </td>
+    </tr>
+  `;
+}
+
+function renderOverviewProductsTable(){
+  const ps = myProducts();
+  const tbody = document.getElementById("productTableBody");
+
+  if(ps.length === 0){
+    tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;color:#666;">No products yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = ps.map(productRowHTML).join("");
+}
+
+function renderProductsTabTable(){
+  const ps = myProducts();
+  const tbody = document.getElementById("productsTableBody");
+
+  if(ps.length === 0){
+    tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;color:#666;">No products yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = ps.map(productRowHTML).join("");
+}
+
+function renderTopSelling(){
+  const ps = myProducts().slice().sort((a,b)=> (b.sold||0)-(a.sold||0)).slice(0,6);
+  const box = document.getElementById("topSellingList");
+
+  if(ps.length === 0){
+    box.innerHTML = `<div style="color:#666;font-size:13px;">No products yet.</div>`;
+    return;
+  }
+
+  box.innerHTML = ps.map(p=>`
+    <div class="sellItem">
+      <img class="thumb" src="${p.image || ''}" alt="">
+      <div>
+        <div class="name">${p.title}</div>
+        <div class="sub">A product in our marketplace</div>
+      </div>
+      <div class="right">
+        <div class="p">Sold: ${p.sold||0}</div>
+        <div class="sub">Stock: ${p.stock||0}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* =========================
+  ORDERS + NOTIFICATIONS
+========================= */
+function renderOrdersTable(){
+  const os = myOrders();
+  const tbody = document.getElementById("ordersTableBody");
+  if(!tbody) return;
+
+  if(os.length === 0){
+    tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;color:#666;">No orders yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = os.map(o=>{
+    let badgeClass = "pending";
+    if(o.status === "delivered") badgeClass = "ok";
+    const statusHTML = `<span class="badge ${badgeClass}">${o.status}</span>`;
+    return `
+      <tr>
+        <td>${o.id}</td>
+        <td>${o.customerName}</td>
+        <td>${o.date}</td>
+        <td>Rs ${o.total}</td>
+        <td>${statusHTML}</td>
+        <td>${o.comment || "-"}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderNotifications(){
+  const os = myOrders();
+  const box = document.getElementById("notifyList");
+  if(!box) return;
+
+  if(os.length === 0){
+    box.innerHTML = `<div style="color:#666;font-size:13px;">No notifications yet.</div>`;
+    return;
+  }
+
+  const items = os
+    .filter(o => o.comment && o.comment.trim() !== "")
+    .map(o=>{
+      const titles = (o.items || []).map(it => it.title).join(", ");
+      return `
+        <div class="notifyItem">
+          <strong>"${o.comment}"</strong>
+          <div class="notifyMeta">
+            From ${o.customerName} · Order ${o.id} · ${o.date}
+            ${titles ? ` · Items: ${titles}` : ""}
+          </div>
+        </div>
+      `;
+    });
+
+  if(items.length === 0){
+    box.innerHTML = `<div style="color:#666;font-size:13px;">No notifications yet.</div>`;
+  }else{
+    box.innerHTML = items.join("");
+  }
+}
+
+/* =========================
+  SIMPLE CHARTS (no libraries)
+========================= */
+function drawLineChart(data, progress = 1){
+  const c = document.getElementById("lineChart");
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+
+  const pad = 40;
+  const w = c.width, h = c.height;
+  ctx.strokeStyle = "#d8d8d8";
+  ctx.beginPath();
+  ctx.moveTo(pad, pad);
+  ctx.lineTo(pad, h-pad);
+  ctx.lineTo(w-pad, h-pad);
+  ctx.stroke();
+
+  const labels = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+  const max = Math.max(...data, 1);
+  const xStep = (w - pad*2) / (labels.length-1);
+
+  ctx.fillStyle = "#666";
+  ctx.font = "12px Arial";
+  labels.forEach((lb,i)=>{
+    const x = pad + i*xStep;
+    ctx.fillText(lb, x-10, h-18);
+  });
+
+  const n = data.length;
+  const maxIndexFloat = (n - 1) * progress;
+  const maxIndex = Math.floor(maxIndexFloat);
+  const frac = maxIndexFloat - maxIndex;
+
+  function getPoint(i, xOffset = 0, valueOverride = null){
+    const v = valueOverride !== null ? valueOverride : data[i];
+    const x = pad + (i + xOffset) * xStep;
+    const y = (h - pad) - (v/max) * (h - pad*2);
+    return {x,y};
+  }
+
+  // Line path from left to right
+  ctx.strokeStyle = "#163202";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+
+  if(n > 0){
+    const first = getPoint(0);
+    ctx.moveTo(first.x, first.y);
+
+    for(let i = 1; i <= maxIndex; i++){
+      const p = getPoint(i);
+      ctx.lineTo(p.x, p.y);
+    }
+
+    // Interpolated point between maxIndex and next for smooth arrow movement
+    if(maxIndex < n - 1){
+      const v0 = data[maxIndex];
+      const v1 = data[maxIndex+1];
+      const interpV = v0 + (v1 - v0) * frac;
+      const pInterp = getPoint(maxIndex, frac, interpV);
+      ctx.lineTo(pInterp.x, pInterp.y);
+    }
+  }
+  ctx.stroke();
+
+  // Dots
+  ctx.fillStyle = "#558632";
+  for(let i = 0; i <= maxIndex; i++){
+    const p = getPoint(i);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // Dot on the animated end (arrow head feel)
+  if(maxIndex < n - 1){
+    const v0 = data[maxIndex];
+    const v1 = data[maxIndex+1];
+    const interpV = v0 + (v1 - v0) * frac;
+    const pInterp = getPoint(maxIndex, frac, interpV);
+    ctx.beginPath();
+    ctx.arc(pInterp.x, pInterp.y, 4, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function drawPieChart(progress = 1){
+  const c = document.getElementById("pieChart");
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+
+  const ps = myProducts();
+  const byCat = {};
+
+  // measure category performance by total sold per category
+  ps.forEach(p=>{
+    const k = p.category || "other";
+    const sold = Number(p.sold || 0);
+    byCat[k] = (byCat[k]||0) + sold;
+  });
+
+  let entries = Object.entries(byCat);
+  if(entries.length === 0){
+    ctx.fillStyle="#666"; ctx.font="14px Arial";
+    ctx.fillText("No data", 30, 40);
+    return;
+  }
+
+  // sort big -> small
+  entries.sort((a,b)=> b[1]-a[1]);
+
+  const total = entries.reduce((s,[,v])=>s+v,0);
+  if(total === 0){
+    ctx.fillStyle="#666"; ctx.font="14px Arial";
+    ctx.fillText("No data", 30, 40);
+    return;
+  }
+
+  const cx = 140, cy = 140;
+  const r = 90;
+  const colors = ["#163202","#558632","#2c3e50","#c0392b","#16a085","#f5b50a","#7f8c8d"];
+
+  // angle budget grows from 0 -> 2π, drawing slices in order (big -> small)
+  let start = 0;
+  let angleBudget = Math.PI * 2 * progress;
+
+  entries.forEach(([cat,val],i)=>{
+    const sliceAngle = (val/total) * Math.PI*2;
+    if(angleBudget <= 0){
+      start += sliceAngle;
+      return; // not reached yet in animation
+    }
+
+    const drawAngle = Math.min(sliceAngle, angleBudget);
+    const end = start + drawAngle;
+
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,end);
+    ctx.closePath();
+    ctx.fill();
+
+    start += sliceAngle;
+    angleBudget -= drawAngle;
+  });
+
+  // Legend (always visible)
+  ctx.font="12px Arial";
+  entries.forEach(([cat,val],i)=>{
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.fillRect(270, 40 + i*22, 12, 12);
+    ctx.fillStyle="#333";
+    ctx.fillText(`${cat} (${val} sold)`, 288, 50 + i*22);
+  });
+}
+
+/* =========================
+  CHART ANIMATIONS
+========================= */
+function animateLineChart(data){
+  let progress = 0;
+  const duration = 4000; // 4s – slow left→right
+  const startTime = performance.now();
+
+  function frame(now){
+    const elapsed = now - startTime;
+    progress = Math.min(1, elapsed / duration);
+
+    drawLineChart(data, progress);
+
+    if(progress < 1){
+      requestAnimationFrame(frame);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function animatePieChart(){
+  let progress = 0;
+  const duration = 4000; // 4s – slow circular motion big→small
+  const startTime = performance.now();
+
+  function frame(now){
+    const elapsed = now - startTime;
+    progress = Math.min(1, elapsed / duration);
+
+    drawPieChart(progress);
+
+    if(progress < 1){
+      requestAnimationFrame(frame);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* =========================
+  PRODUCT ACTIONS
+========================= */
+function editProduct(id){
+  alert("Demo: Edit product " + id);
+}
+
+function removeProduct(id){
+  const all = getProducts().filter(p => String(p.id) !== String(id));
+  saveProducts(all);
+  alert("Product removed.");
+  renderAll();
+}
+
+/* =========================
+  ADD PRODUCT (seller_form logic)
+========================= */
+const productForm = document.getElementById("productForm");
+if(productForm){
+  productForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let title = document.getElementById("title").value.trim();
+    let price = document.getElementById("price").value.trim();
+    let category = document.getElementById("category").value;
+    let desc = document.getElementById("description").value.trim();
+    let extraImages = document.getElementById("extraImages").files;
+    let mainImage = document.getElementById("mainImage").files[0] || null;
+
+    let msg = document.getElementById("msg");
+    let imageMsg = document.getElementById("imageMsg");
+
+    msg.textContent = "";
+    imageMsg.textContent = "";
+
+    if(title === "" || price === "" || category === "" || desc === ""){
+      msg.style.color = "red";
+      msg.textContent = "All fields are required.";
+      return;
+    }
+
+    if(extraImages.length !== 4){
+      imageMsg.style.color = "red";
+      imageMsg.textContent = "Please upload exactly 4 additional images.";
+      return;
+    }
+
+    const list = getProducts();
+
+    const now = new Date();
+    const uploadDate = now.toLocaleDateString("en-GB"); // dd/mm/yyyy
+
+    list.push({
+      id: Date.now(),
+      sellerEmail: me.email,
+      title: title,
+      price: Number(price),
+      category: category,
+      stock: 0,
+      image: mainImage ? mainImage.name : "",
+      desc: desc,
+      sold: 0,
+      views: 0,
+      uploadDate: uploadDate
+    });
+    saveProducts(list);
+
+    msg.style.color = "green";
+    msg.textContent = "Product uploaded successfully (demo).";
+
+    document.getElementById("title").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("category").value = "";
+    document.getElementById("description").value = "";
+    document.getElementById("mainImage").value = "";
+    document.getElementById("extraImages").value = "";
+    imageMsg.textContent = "";
+
+    renderAll();
+  });
+}
+
+/* =========================
+  TOP BUTTONS
+========================= */
+document.getElementById("demoBtn").addEventListener("click", ()=>{
+  seedDemo();
+  renderAll();
+});
+document.getElementById("goAdd").addEventListener("click", ()=>{
+  links.forEach(x=>x.classList.remove("active"));
+  document.querySelector(".side a[data-tab='addProduct']").classList.add("active");
+  document.getElementById("pageTitle").textContent = "Add new product";
+  document.getElementById("addProductPanel").style.display="block";
+  showSection("overview");
+  window.scrollTo({top:999, behavior:"smooth"});
+});
+const goAddFromProductsBtn = document.getElementById("goAddFromProducts");
+if(goAddFromProductsBtn){
+  goAddFromProductsBtn.addEventListener("click", ()=>{
+    links.forEach(x=>x.classList.remove("active"));
+    document.querySelector(".side a[data-tab='addProduct']").classList.add("active");
+    document.getElementById("pageTitle").textContent = "Add new product";
+    document.getElementById("addProductPanel").style.display="block";
+    showSection("overview");
+    window.scrollTo({top:999, behavior:"smooth"});
+  });
+}
+
+/* =========================
+  RANGE SWITCH
+========================= */
+document.getElementById("salesRange").addEventListener("change", ()=>{
+  renderCharts();
+});
+function renderCharts(){
+  const range = document.getElementById("salesRange").value;
+  const monthData = [0,10,25,40,55,35,70,45,30,18,12];
+  const weekData  = [5,10,8,15,9,18,14,12,16,11,13];
+  const data = (range === "week") ? weekData : monthData;
+
+  // animate both charts
+  animateLineChart(data);
+  animatePieChart();
+}
+
+/* =========================
+  RENDER ALL
+========================= */
+function renderAll(){
+  renderStats();
+  renderCharts();
+  renderOverviewProductsTable();
+  renderProductsTabTable();
+  renderTopSelling();
+  renderOrdersTable();
+  renderNotifications();
+}
+
+/* init */
+renderAll();
+showSection("overview");
+</script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 800,
+  easing: "ease-in-out",
+  once: true
+});
+</script>
+
+</body>
+</html>

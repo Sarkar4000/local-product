@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body {
+    min-height: 100vh;
+    background: #f4f8f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MAIN AUTH BOX */
+.auth-box {
+    width: 900px;
+    min-height: 520px;
+    background: #fff;
+    display: flex;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* LEFT LOGIN FORM */
+.login-container {
+    width: 50%;
+    padding: 50px;
+}
+
+/* RIGHT DESIGN PANEL */
+.design-panel {
+    width: 50%;
+    background: linear-gradient(135deg, #163202, #558632);
+    color: #fff;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.design-panel h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.design-panel p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* TEXT */
+h3 {
+    margin-bottom: 20px;
+    color: #163202;
+}
+
+h1.login-title {
+    margin-bottom: 6px;
+}
+
+p.sub {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #e0e0e0;
+    font-size: 14px;
+}
+
+/* OPTIONS */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.options a {
+    color: #3b5cff;
+    text-decoration: none;
+}
+
+.remember{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.remember input{
+    width: auto;
+    margin: 0;
+}
+
+/* BUTTONS */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s ease; /* hover scale effect */
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.login-btn {
+    background: #111;
+    color: #fff;
+}
+
+.google-btn {
+    background: #e6e6e6;
+}
+
+/* ERROR */
+.error {
+    color: red;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* SIGNUP */
+.signup-link{
+    margin-top: 18px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.signup-link a{
+    color: #3b5cff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .auth-box {
+        width: 95%;
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .login-container,
+    .design-panel {
+        width: 100%;
+    }
+
+    .design-panel {
+        min-height: 200px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="auth-box" data-aos="fade-up">
+
+    <!-- LEFT LOGIN FORM -->
+    <div class="login-container" data-aos="fade-left" data-aos-delay="100">
+        <h3 data-aos="fade-down">LOGO Name</h3>
+
+        <h1 class="login-title" data-aos="fade-down" data-aos-delay="100">Welcome Back</h1>
+        <p class="sub" data-aos="fade-up" data-aos-delay="200">Please enter your details</p>
+
+        <form id="loginForm">
+            <label>Email address</label>
+            <input type="email" id="email" data-aos="fade-up" data-aos-delay="300">
+
+            <label>Password</label>
+            <input type="password" id="password" data-aos="fade-up" data-aos-delay="400">
+
+            <div class="options" data-aos="fade-up" data-aos-delay="500">
+                <label class="remember">
+                    <input type="checkbox">
+                    <span>Remember me</span>
+                </label>
+                <a href="#">Forgot password</a>
+            </div>
+
+            <button class="login-btn" data-aos="zoom-in" data-aos-delay="600" > Log in </button>
+            <button type="button" class="google-btn" data-aos="zoom-in" data-aos-delay="700">Sign in with Google</button>
+
+            <p class="error" id="error"></p>
+        </form>
+
+        <div class="signup-link" data-aos="fade-up" data-aos-delay="800">
+            Don’t have an account? <a href="register.html">Sign up</a>
+        </div>
+    </div>
+
+    <!-- RIGHT DESIGN PANEL -->
+    <div class="design-panel" data-aos="fade-right" data-aos-delay="200">
+        <h1>LOGIN</h1>
+        <p>It’s completely free to access your account and explore our marketplace</p>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    let error = document.getElementById("error");
+
+    if(email === "" || pass === ""){
+        error.textContent = "All fields are required.";
+        return;
+    }
+
+    if(pass.length < 8){
+        error.textContent = "Password must be at least 8 characters.";
+        return;
+    }
+
+    error.style.color = "green";
+    error.textContent = "Login successful (demo)";
+});
+</script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    easing: "ease-in-out",
+    once: true
+  });
+</script>
+
+</body>
+</html>

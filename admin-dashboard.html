@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Dashboard</title>
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#f4f8f2;color:#222;}
+a{text-decoration:none;color:inherit}
+
+/* ===== LAYOUT ===== */
+.page{
+  padding:20px;
+  display:grid;
+  grid-template-columns:240px 1fr;
+  min-height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  background:#efefef;
+  padding:16px 14px;
+  border-right:1px solid #e2e2e2;
+}
+.side-title{font-weight:800;color:#163202;margin:8px 8px 12px;}
+.side a{
+  display:block;padding:11px 12px;border-radius:10px;margin:6px 0;
+  color:#111;font-size:14px;
+}
+.side a.active{background:#163202;color:#fff;}
+.side a:hover{background:#dfe7d8;}
+.side small{display:block;color:#666;margin:12px 8px 6px;}
+
+/* ===== MAIN ===== */
+.main{padding:16px 18px 30px;}
+.toprow{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:10px;
+}
+.h1{font-size:18px;font-weight:800;color:#163202;}
+.profile{
+  display:flex;align-items:center;gap:10px;
+}
+.avatar{
+  width:34px;height:34px;border-radius:50%;background:#111;color:#fff;
+  display:grid;place-items:center;font-weight:800;
+}
+.pmeta{font-size:12px;color:#444;line-height:1.3}
+.pmeta b{display:block;color:#111}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;margin-top:10px;
+}
+.stat{
+  background:#fff;border-radius:12px;padding:14px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+}
+.stat .t{font-size:12px;color:#666}
+.stat .v{font-size:18px;font-weight:800;color:#111;margin-top:4px}
+.stat .sub{font-size:11px;color:#888;margin-top:4px}
+
+/* ===== GENERIC PANELS + TABLES ===== */
+.panel{
+  background:#fff;border-radius:12px;padding:14px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+  margin-top:12px;
+}
+.panel h3{font-size:14px;color:#163202;margin-bottom:10px}
+.panel .row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  flex-wrap:wrap;
+}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  font-size:13px;
+}
+.table th{
+  text-align:left;
+  background:#163202;color:#fff;
+  padding:10px;border-radius:10px;
+}
+.table th:first-child{border-top-left-radius:10px}
+.table th:last-child{border-top-right-radius:10px}
+.table td{
+  padding:10px;border-bottom:1px solid #eee;vertical-align:top;
+}
+
+.badge{
+  display:inline-block;padding:4px 10px;border-radius:999px;
+  font-size:12px;color:#fff;background:#2c3e50;
+}
+.badge.admin{background:#8e44ad}
+.badge.seller{background:#16a085}
+.badge.buyer{background:#2980b9}
+.badge.blocked{background:#c0392b}
+.badge.ok{background:#16a085}
+.badge.pending{background:#2c3e50}
+
+.btn{
+  border:none;cursor:pointer;border-radius:10px;
+  padding:6px 10px;font-size:12px;
+  background:#558632;color:#fff;
+}
+.btn:hover{background:#163202}
+.btn.danger{background:#c0392b}
+.btn.danger:hover{background:#922b21}
+.btn.secondary{background:#2c3e50}
+.btn.secondary:hover{background:#1f2a33}
+.actionLink{color:#3b5cff;font-size:12px;cursor:pointer}
+.actionLink:hover{text-decoration:underline}
+
+/* Notifications / Activities */
+.listItem{
+  padding:10px 0;
+  border-bottom:1px solid #eee;
+  font-size:13px;
+}
+.listItem strong{color:#163202;}
+.listMeta{
+  font-size:11px;
+  color:#666;
+  margin-top:4px;
+}
+
+/* small label in headings */
+.tag{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:#e3f1dd;
+  color:#163202;
+}
+
+/* responsive */
+@media(max-width:980px){
+  .page{grid-template-columns:1fr}
+  .sidebar{border-right:none;border-bottom:1px solid #e2e2e2}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="side-title">Admin Panel</div>
+    <div class="side">
+      <a href="#" class="active" data-tab="overview">Overview</a>
+      <a href="#" data-tab="users">All Users</a>
+      <a href="#" data-tab="sellers">Sellers</a>
+      <a href="#" data-tab="buyers">Buyers</a>
+      <a href="#" data-tab="orders">Orders</a>
+      <a href="#" data-tab="reports">Reports / Issues</a>
+      <a href="#" data-tab="activity">Activities</a>
+
+      <small>System</small>
+      <a href="#" data-tab="settings">Settings</a>
+      <a href="#" data-tab="help">Help & Support</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="toprow">
+      <div class="h1" id="pageTitle">Overview</div>
+      <div class="profile">
+        <div class="avatar" id="ava">A</div>
+        <div class="pmeta">
+          <b id="adminName">Admin</b>
+          <span id="adminEmail">admin@email.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ OVERVIEW SECTION ============ -->
+    <section id="overviewSection" class="section-view">
+      <div class="stats">
+        <div class="stat">
+          <div class="t">Total Users</div>
+          <div class="v" id="statUsers">0</div>
+          <div class="sub">All registered accounts</div>
+        </div>
+        <div class="stat">
+          <div class="t">Sellers</div>
+          <div class="v" id="statSellers">0</div>
+          <div class="sub">Active seller accounts</div>
+        </div>
+        <div class="stat">
+          <div class="t">Buyers</div>
+          <div class="v" id="statBuyers">0</div>
+          <div class="sub">Active buyer accounts</div>
+        </div>
+        <div class="stat">
+          <div class="t">Total Orders</div>
+          <div class="v" id="statOrders">0</div>
+          <div class="sub">All orders in the system</div>
+        </div>
+      </div>
+
+      <div class="panel" data-aos="fade-up" style="margin-top:16px;">
+        <div class="row">
+          <h3>Recent Activities <span class="tag">Last 10</span></h3>
+        </div>
+        <div id="overviewActivityList"></div>
+      </div>
+
+      <div class="panel" data-aos="fade-up">
+        <div class="row">
+          <h3>Open Reports / Issues</h3>
+        </div>
+        <div id="overviewReportsList"></div>
+      </div>
+    </section>
+
+    <!-- ============ USERS SECTION ============ -->
+    <section id="usersSection" class="section-view" style="display:none;">
+      <div class="panel">
+        <div class="row">
+          <h3>All Users</h3>
+          <button class="btn secondary" id="seedBtn">Seed Demo Data</button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:16%;">User ID</th>
+              <th style="width:22%;">Name</th>
+              <th style="width:22%;">Email</th>
+              <th style="width:12%;">Role</th>
+              <th style="width:12%;">Status</th>
+              <th style="width:16%;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ SELLERS SECTION ============ -->
+    <section id="sellersSection" class="section-view" style="display:none;">
+      <div class="panel">
+        <div class="row">
+          <h3>Sellers</h3>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:16%;">User ID</th>
+              <th style="width:24%;">Name</th>
+              <th style="width:24%;">Email</th>
+              <th style="width:16%;">Joined</th>
+              <th style="width:20%;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="sellersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ BUYERS SECTION ============ -->
+    <section id="buyersSection" class="section-view" style="display:none;">
+      <div class="panel">
+        <div class="row">
+          <h3>Buyers</h3>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:16%;">User ID</th>
+              <th style="width:24%;">Name</th>
+              <th style="width:24%;">Email</th>
+              <th style="width:16%;">Joined</th>
+              <th style="width:20%;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="buyersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ ORDERS SECTION ============ -->
+    <section id="ordersSection" class="section-view" style="display:none;">
+      <div class="panel">
+        <div class="row">
+          <h3>All Orders</h3>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:14%;">Order ID</th>
+              <th style="width:18%;">Buyer</th>
+              <th style="width:18%;">Seller</th>
+              <th style="width:14%;">Date</th>
+              <th style="width:14%;">Total</th>
+              <th style="width:12%;">Status</th>
+              <th>Comment</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ REPORTS SECTION ============ -->
+    <section id="reportsSection" class="section-view" style="display:none;">
+      <div class="panel">
+        <div class="row">
+          <h3>Reports / Issues</h3>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:12%;">Report ID</th>
+              <th style="width:18%;">From</th>
+              <th style="width:16%;">Type</th>
+              <th>Message</th>
+              <th style="width:16%;">Date</th>
+              <th style="width:14%;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ ACTIVITY SECTION ============ -->
+    <section id="activitySection" class="section-view" style="display:none;">
+      <div class="panel">
+        <div class="row">
+          <h3>Website Activities</h3>
+        </div>
+        <div id="activityList"></div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS / HELP PLACEHOLDER ============ -->
+    <section id="settingsSection" class="section-view" style="display:none;">
+      <div class="panel">
+        <h3>Settings</h3>
+        <p style="font-size:13px;color:#555;margin-top:6px;">
+          This is a placeholder. You can add admin settings here later (e.g. global configs, maintenance mode).
+        </p>
+      </div>
+    </section>
+
+    <section id="helpSection" class="section-view" style="display:none;">
+      <div class="panel">
+        <h3>Help & Support</h3>
+        <p style="font-size:13px;color:#555;margin-top:6px;">
+          Show documentation, FAQs or contact info for platform support here.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* =========================
+  AUTH (demo-safe admin)
+========================= */
+const CURRENT_KEY = "currentUser";
+function getCurrentUser(){
+  try { return JSON.parse(localStorage.getItem(CURRENT_KEY) || "null"); }
+  catch(e){ return null; }
+}
+function setCurrentUser(u){
+  localStorage.setItem(CURRENT_KEY, JSON.stringify(u));
+}
+
+let me = getCurrentUser();
+// For demo: if not admin, create demo admin.
+if(!me || me.role !== "admin"){
+  me = { name:"Admin", email:"admin@rehub.com", role:"admin" };
+  setCurrentUser(me);
+}
+
+document.getElementById("adminName").textContent = me.name || "Admin";
+document.getElementById("adminEmail").textContent = me.email || "";
+document.getElementById("ava").textContent = (me.name || "A").trim()[0].toUpperCase();
+
+/* =========================
+  STORAGE
+========================= */
+const USERS_KEY   = "users";
+const PRODUCTS_KEY = "products";
+const ORDERS_KEY   = "orders";
+const REPORTS_KEY  = "reports";
+
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveUsers(list){
+  localStorage.setItem(USERS_KEY, JSON.stringify(list));
+}
+function getProducts(){
+  try { return JSON.parse(localStorage.getItem(PRODUCTS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveProducts(list){
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(list));
+}
+function getOrders(){
+  try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveOrders(list){
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+}
+function getReports(){
+  try { return JSON.parse(localStorage.getItem(REPORTS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveReports(list){
+  localStorage.setItem(REPORTS_KEY, JSON.stringify(list));
+}
+
+/* =========================
+  DEMO DATA SEED
+========================= */
+function seedDemoData(){
+  // Users
+  let users = getUsers();
+  if(users.length === 0){
+    const now = new Date().toISOString().substring(0,10);
+    users = [
+      {id:1, name:"Admin", email:"admin@rehub.com", role:"admin", status:"active", joinedAt:now},
+      {id:2, name:"Ram Laal", email:"ramlaal123@gmail.com", role:"seller", status:"active", joinedAt:now},
+      {id:3, name:"Local Farmer", email:"farmer@example.com", role:"seller", status:"active", joinedAt:now},
+      {id:4, name:"Sandesh Rana", email:"sandesh@example.com", role:"buyer", status:"active", joinedAt:now},
+      {id:5, name:"Demo Buyer", email:"buyer@example.com", role:"buyer", status:"active", joinedAt:now}
+    ];
+    saveUsers(users);
+  }
+
+  // Products (keep whatever already exists; this is just optional)
+  let products = getProducts();
+  if(products.length === 0){
+    products = [
+      {id:101,sellerEmail:"ramlaal123@gmail.com",title:"Organic Honey",price:850,category:"local-food",stock:30,image:"",sold:12,views:546},
+      {id:102,sellerEmail:"farmer@example.com",title:"Dry Apple Chips",price:650,category:"local-food",stock:18,image:"",sold:15,views:180},
+    ];
+    saveProducts(products);
+  }
+
+  // Orders
+  let orders = getOrders();
+  if(orders.length === 0){
+    orders = [
+      { id:"OD1001", sellerEmail:"ramlaal123@gmail.com", customerName:"Sandesh Rana", buyerEmail:"sandesh@example.com", date:"2025-01-01", total:2000,
+        items:[{title:"Organic Honey", qty:2, price:1000}], comment:"Fast delivery please!", status:"pending" },
+      { id:"OD1002", sellerEmail:"farmer@example.com", customerName:"Demo Buyer", buyerEmail:"buyer@example.com", date:"2025-01-03", total:650,
+        items:[{title:"Dry Apple Chips", qty:1, price:650}], comment:"Great quality.", status:"delivered" },
+    ];
+    saveOrders(orders);
+  }
+
+  // Reports
+  let reports = getReports();
+  if(reports.length === 0){
+    reports = [
+      {id:"RP1", fromEmail:"sandesh@example.com", type:"Product Issue", message:"The product image is not loading.", createdAt:"2025-01-02", status:"open"},
+      {id:"RP2", fromEmail:"buyer@example.com", type:"Delivery Issue", message:"Order OD1002 was delayed by 2 days.", createdAt:"2025-01-04", status:"open"}
+    ];
+    saveReports(reports);
+  }
+
+  alert("Demo data added/ensured.");
+  renderAll();
+}
+
+/* =========================
+  NAV TABS
+========================= */
+const links = document.querySelectorAll(".side a[data-tab]");
+const sections = document.querySelectorAll(".section-view");
+
+function showSection(tab){
+  sections.forEach(sec => sec.style.display = "none");
+
+  const mapId = {
+    overview: "overviewSection",
+    users: "usersSection",
+    sellers: "sellersSection",
+    buyers: "buyersSection",
+    orders: "ordersSection",
+    reports: "reportsSection",
+    activity: "activitySection",
+    settings: "settingsSection",
+    help: "helpSection"
+  };
+  const id = mapId[tab] || "overviewSection";
+  const sec = document.getElementById(id);
+  if(sec) sec.style.display = "block";
+}
+
+function tabLabel(t){
+  const map = {
+    overview:"Overview",
+    users:"All Users",
+    sellers:"Sellers",
+    buyers:"Buyers",
+    orders:"Orders",
+    reports:"Reports / Issues",
+    activity:"Activities",
+    settings:"Settings",
+    help:"Help & Support"
+  };
+  return map[t] || "Overview";
+}
+
+links.forEach(a=>{
+  a.addEventListener("click",(e)=>{
+    e.preventDefault();
+    links.forEach(x=>x.classList.remove("active"));
+    a.classList.add("active");
+    const tab = a.dataset.tab;
+    document.getElementById("pageTitle").textContent = tabLabel(tab);
+    showSection(tab);
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+
+/* =========================
+  STATS
+========================= */
+function renderStats(){
+  const users = getUsers();
+  const sellers = users.filter(u => u.role === "seller");
+  const buyers  = users.filter(u => u.role === "buyer");
+  const orders  = getOrders();
+
+  document.getElementById("statUsers").textContent   = users.length;
+  document.getElementById("statSellers").textContent = sellers.length;
+  document.getElementById("statBuyers").textContent  = buyers.length;
+  document.getElementById("statOrders").textContent  = orders.length;
+}
+
+/* =========================
+  USER TABLES + DELETE
+========================= */
+function roleBadge(role){
+  if(role === "admin")  return `<span class="badge admin">Admin</span>`;
+  if(role === "seller") return `<span class="badge seller">Seller</span>`;
+  if(role === "buyer")  return `<span class="badge buyer">Buyer</span>`;
+  return `<span class="badge">${role}</span>`;
+}
+
+function deleteUserById(id){
+  const users = getUsers();
+  const user = users.find(u => String(u.id) === String(id));
+  if(!user){
+    alert("User not found.");
+    return;
+  }
+  if(user.role === "admin"){
+    alert("Cannot delete admin via demo dashboard.");
+    return;
+  }
+  if(!confirm(`Delete ${user.role} "${user.name}" and all their data?`)) return;
+
+  const newUsers = users.filter(u => String(u.id) !== String(id));
+  saveUsers(newUsers);
+
+  // cascade delete products & orders by email
+  const email = user.email;
+  const newProducts = getProducts().filter(p => p.sellerEmail !== email);
+  saveProducts(newProducts);
+  const newOrders = getOrders().filter(o =>
+    o.sellerEmail !== email && o.buyerEmail !== email
+  );
+  saveOrders(newOrders);
+
+  alert("User deleted (demo).");
+  renderAll();
+}
+
+function renderUsersTable(){
+  const users = getUsers();
+  const tbody = document.getElementById("usersTableBody");
+  if(!tbody) return;
+
+  if(users.length === 0){
+    tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;color:#666;">No users found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = users.map(u=>{
+    const badge = roleBadge(u.role);
+    const statusBadge = u.status === "blocked"
+      ? `<span class="badge blocked">Blocked</span>`
+      : `<span class="badge ok">Active</span>`;
+
+    return `
+      <tr>
+        <td>#${u.id}</td>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+        <td>${badge}</td>
+        <td>${statusBadge}</td>
+        <td>
+          <span class="actionLink" onclick="deleteUserById('${u.id}')">[delete]</span>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderSellersTable(){
+  const users = getUsers().filter(u => u.role === "seller");
+  const tbody = document.getElementById("sellersTableBody");
+  if(!tbody) return;
+
+  if(users.length === 0){
+    tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;color:#666;">No sellers found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = users.map(u=>`
+    <tr>
+      <td>#${u.id}</td>
+      <td>${u.name}</td>
+      <td>${u.email}</td>
+      <td>${u.joinedAt || "-"}</td>
+      <td>
+        <span class="actionLink" onclick="deleteUserById('${u.id}')">[delete seller]</span>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function renderBuyersTable(){
+  const users = getUsers().filter(u => u.role === "buyer");
+  const tbody = document.getElementById("buyersTableBody");
+  if(!tbody) return;
+
+  if(users.length === 0){
+    tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;color:#666;">No buyers found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = users.map(u=>`
+    <tr>
+      <td>#${u.id}</td>
+      <td>${u.name}</td>
+      <td>${u.email}</td>
+      <td>${u.joinedAt || "-"}</td>
+      <td>
+        <span class="actionLink" onclick="deleteUserById('${u.id}')">[delete buyer]</span>
+      </td>
+    </tr>
+  `).join("");
+}
+
+/* =========================
+  ORDERS TABLE
+========================= */
+function renderOrdersTable(){
+  const orders = getOrders();
+  const tbody  = document.getElementById("ordersTableBody");
+  if(!tbody) return;
+
+  if(orders.length === 0){
+    tbody.innerHTML = `<tr><td colspan="7" style="padding:14px;color:#666;">No orders found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = orders.map(o=>{
+    let badgeClass = "pending";
+    if(o.status === "delivered") badgeClass = "ok";
+    const statusHTML = `<span class="badge ${badgeClass}">${o.status}</span>`;
+    return `
+      <tr>
+        <td>${o.id}</td>
+        <td>${o.customerName || o.buyerEmail || "-"}</td>
+        <td>${o.sellerEmail || "-"}</td>
+        <td>${o.date || "-"}</td>
+        <td>Rs ${o.total}</td>
+        <td>${statusHTML}</td>
+        <td>${o.comment || "-"}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+/* =========================
+  REPORTS / ISSUES
+========================= */
+function toggleReportStatus(id){
+  const reports = getReports();
+  const idx = reports.findIndex(r => String(r.id) === String(id));
+  if(idx === -1) return;
+
+  const r = reports[idx];
+  r.status = (r.status === "open") ? "resolved" : "open";
+  reports[idx] = r;
+  saveReports(reports);
+  renderAll();
+}
+
+function renderReportsTable(){
+  const reports = getReports();
+  const tbody   = document.getElementById("reportsTableBody");
+  if(!tbody) return;
+
+  if(reports.length === 0){
+    tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;color:#666;">No reports yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = reports.map(r=>{
+    const badgeClass = r.status === "resolved" ? "ok" : "pending";
+    const statusHTML = `
+      <span class="badge ${badgeClass}">${r.status}</span>
+      <span class="actionLink" style="margin-left:6px;" onclick="toggleReportStatus('${r.id}')">
+        [toggle]
+      </span>
+    `;
+    return `
+      <tr>
+        <td>${r.id}</td>
+        <td>${r.fromEmail}</td>
+        <td>${r.type}</td>
+        <td>${r.message}</td>
+        <td>${r.createdAt || "-"}</td>
+        <td>${statusHTML}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+/* =========================
+  ACTIVITIES (simple feed)
+========================= */
+function buildActivities(){
+  const users = getUsers();
+  const orders = getOrders();
+  const products = getProducts();
+
+  const acts = [];
+
+  // User join activities
+  users.forEach(u=>{
+    acts.push({
+      type:"user",
+      text:`${u.name} joined as ${u.role}.`,
+      date: u.joinedAt || ""
+    });
+  });
+
+  // Order activities
+  orders.forEach(o=>{
+    acts.push({
+      type:"order",
+      text:`Order ${o.id} placed by ${o.customerName || o.buyerEmail || "buyer"} (Rs ${o.total}).`,
+      date: o.date || ""
+    });
+  });
+
+  // Product activities
+  products.forEach(p=>{
+    acts.push({
+      type:"product",
+      text:`Product "${p.title}" by ${p.sellerEmail} is in the catalog.`,
+      date: ""
+    });
+  });
+
+  // Sort roughly by date desc (string compare is fine for demo)
+  acts.sort((a,b)=> (b.date||"") > (a.date||"") ? 1 : -1);
+
+  return acts;
+}
+
+function renderActivities(){
+  const activities = buildActivities();
+  const box = document.getElementById("activityList");
+  const overviewBox = document.getElementById("overviewActivityList");
+
+  function renderInto(element, max){
+    if(!element) return;
+    if(activities.length === 0){
+      element.innerHTML = `<div style="color:#666;font-size:13px;">No activity yet.</div>`;
+      return;
+    }
+    const sliced = max ? activities.slice(0,max) : activities;
+    element.innerHTML = sliced.map(a=>`
+      <div class="listItem">
+        <strong>${a.text}</strong>
+        <div class="listMeta">${a.date || "No date"}</div>
+      </div>
+    `).join("");
+  }
+
+  renderInto(box);
+  renderInto(overviewBox, 10);
+}
+
+/* =========================
+  OVERVIEW REPORTS SHORT
+========================= */
+function renderOverviewReports(){
+  const reports = getReports();
+  const box = document.getElementById("overviewReportsList");
+  if(!box) return;
+
+  if(reports.length === 0){
+    box.innerHTML = `<div style="color:#666;font-size:13px;">No reports yet.</div>`;
+    return;
+  }
+
+  const open = reports.filter(r => r.status === "open");
+  if(open.length === 0){
+    box.innerHTML = `<div style="color:#666;font-size:13px;">No open reports. 🎉</div>`;
+    return;
+  }
+
+  box.innerHTML = open.slice(0,5).map(r=>`
+    <div class="listItem">
+      <strong>${r.type}</strong> – ${r.message}
+      <div class="listMeta">From ${r.fromEmail} · ${r.createdAt || ""}</div>
+    </div>
+  `).join("");
+}
+
+/* =========================
+  GLOBAL RENDER
+========================= */
+function renderAll(){
+  renderStats();
+  renderUsersTable();
+  renderSellersTable();
+  renderBuyersTable();
+  renderOrdersTable();
+  renderReportsTable();
+  renderActivities();
+  renderOverviewReports();
+}
+
+/* =========================
+  INIT
+========================= */
+document.getElementById("seedBtn").addEventListener("click", seedDemoData);
+
+renderAll();
+showSection("overview");
+</script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 800,
+  easing: "ease-in-out",
+  once: true
+});
+</script>
+
+</body>
+</html>

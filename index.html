@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Index</title>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ====================================================
+MAIN NAVBAR
+======================================================= -->
+<nav class="navbar">
+    <!-- LEFT -->
+    <div class="nav-left">
+        <div class="logo">MySite</div>
+    </div>
+
+    <!-- CENTER SEARCH -->
+    <div class="nav-center">
+        <input type="text" id="searchInput" placeholder="Search products...">
+    </div>
+
+    <!-- RIGHT -->
+    <ul class="nav-links nav-right">
+        <li><a href="#">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+
+
+
+<!-- ========================================================================================
+SECOND NAVBAR
+============================================================================================-->
+
+
+<nav class="Snavbar">
+    <ul class="nav-links">
+
+        <!-- Categories Dropdown -->
+        <li class="dropdown">
+            <a href="#">Categories</a>
+
+            <ul class="dropdown-menu">
+                <li><a href="#" data-category="local-food">Local Food</a></li>
+                <li><a href="#" data-category="herbs">Herbs</a></li>
+                <li><a href="#" data-category="art-craft">Art & Craft</a></li>
+                <li><a href="#" data-category="traditional">Traditional Items</a></li>
+                <li><a href="#" data-category="clothing">Clothing & Fashion</a></li>
+                <li><a href="#" data-category="agriculture">Agriculture</a></li>
+                <li><a href="#" data-category="accessories">Accessories</a></li>
+                <li><a href="#" data-category="other">Other</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#">Store Location</a></li>
+        <li><a href="#">Help & Service</a></li>
+        <li><a href="#">Deals</a></li>
+
+    </ul>
+</nav>
+
+
+<!-- ====================================================================
+images slider
+========================================================================== -->
+
+    <section class="slider" data-aos="zoom-in">
+
+    <img src="a1.jpg" alt="Image 1" class="slide">
+    <img src="s3.webp" alt="Image 2" class="slide">
+    <img src="s5.webp" alt="Image 3" class="slide">
+</section><br><br>
+
+
+
+
+<!--  ===============================================================================
+top-categories
+===================================================================================== -->
+
+<section class="top-categories" data-aos="fade-up">
+    <div class="top-categories-container">
+
+        <div class="categories-header">
+            <h2>Top Categories</h2>
+
+            <div class="category-buttons-wrapper">
+                <button class="scroll-btn prev" type="button">&lt;</button>
+                <button class="scroll-btn next" type="button">&gt;</button>
+            </div>
+        </div>
+
+        <div class="category-carousel">
+            <button class="category-btn local-food" data-category="local-food" type="button">
+                <img src="a1.jpg" alt="Local Food">
+                <span>Local Food</span>
+            </button>
+
+            <button class="category-btn herbs" data-category="herbs" type="button">
+                <img src="s3.webp" alt="Herbs">
+                <span>Herbs</span>
+            </button>
+
+            <button class="category-btn art-craft" data-category="art-craft" type="button">
+                <img src="s5.webp" alt="Art & Craft">
+                <span>Art & Craft</span>
+            </button>
+
+            <button class="category-btn festival" data-category="traditional" type="button">
+                <img src="a1.jpg" alt="Traditional Items">
+                <span>Traditional Items</span>
+            </button>
+
+            <button class="category-btn clothing" data-category="clothing" type="button">
+                <img src="s3.webp" alt="Clothing & Fashion">
+                <span>Clothing & Fashion</span>
+            </button>
+
+            <button class="category-btn handmade" data-category="agriculture" type="button">
+                <img src="s5.webp" alt="Agriculture">
+                <span>Agriculture</span>
+            </button>
+
+            <button class="category-btn books" data-category="accessories" type="button">
+                <img src="a1.jpg" alt="Accessories">
+                <span>Accessories</span>
+            </button>
+
+            <button class="category-btn other" data-category="other" type="button">
+                <img src="s3.webp" alt="Other">
+                <span>Other</span>
+            </button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================================================
+this is big  categories
+============================================================================================== -->
+
+
+
+<section class="categories-info" data-aos="fade-up">
+
+    <div class="categories-info-container">
+
+        <div class="categories-info-header">
+            <h2>Explore Categories</h2>
+        </div>
+
+        <div class="categories-buttons">
+
+            <div class="category-info-btn local-foods" data-aos="fade-right" onclick="openCategory(1)">
+                <div>
+                    <h3>Local Food</h3>
+                    <p>Fresh and traditional food items</p>
+                </div>
+            </div>
+
+            <div class="category-info-btn handmades" data-aos="fade-right" onclick="openCategory(2)">
+                <div>
+                    <h3>Handmade</h3>
+                    <p>Crafted with love by artisans</p>
+                </div>
+            </div>
+
+            <div class="category-info-btn art-crafts" data-aos="fade-right" onclick="openCategory(3)">
+                <div>
+                    <h3>Art & Craft</h3>
+                    <p>Creative and cultural products</p>
+                </div>
+            </div>
+
+            <div class="category-info-btn festivals" data-aos="fade-right" onclick="openCategory(4)">
+                <div>
+                    <h3>Festival Items</h3>
+                    <p>Everything for special occasions</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- =====================================================================================
+popular products
+========================================================================================== -->
+<section class="popular-products" data-aos="fade-up">
+
+    <div class="popular-products-container">
+
+        <div class="products-header">
+            <h2>Popular Products</h2>
+            <a href="products.html" class="show-more-btn">Show More</a>
+        </div>
+
+        <!-- SCROLLABLE PRODUCTS -->
+        <div class="products-wrapper">
+            <div class="products-grid">
+
+                <!-- 1 -->
+                <div class="product-card"
+                     data-id="1"
+                     data-title="Organic Honey"
+                     data-price="850"
+                     data-seller="Mountain Farm"
+                     data-image="a1.jpg"
+                     data-category="local-food"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(1)">
+                    <img src="a1.jpg" alt="Organic Honey">
+                    <h3>Organic Honey</h3>
+                    <p class="price">Rs. 850</p>
+                    <p class="seller">by Mountain Farm</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="product-card"
+                     data-id="2"
+                     data-title="Handmade Basket"
+                     data-price="1200"
+                     data-seller="Local Artisan"
+                     data-image="s3.webp"
+                     data-category="handmade"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(2)">
+                    <img src="s3.webp" alt="Handmade Basket">
+                    <h3>Handmade Basket</h3>
+                    <p class="price">Rs. 1,200</p>
+                    <p class="seller">by Local Artisan</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="product-card"
+                     data-id="3"
+                     data-title="Wooden Craft"
+                     data-price="2500"
+                     data-seller="Craft House"
+                     data-image="a1.jpg"
+                     data-category="art-craft"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(3)">
+                    <img src="a1.jpg" alt="Wooden Craft">
+                    <h3>Wooden Craft</h3>
+                    <p class="price">Rs. 2,500</p>
+                    <p class="seller">by Craft House</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="product-card"
+                     data-id="4"
+                     data-title="Dry Apple Chips"
+                     data-price="650"
+                     data-seller="Himalayan Foods"
+                     data-image="s5.webp"
+                     data-category="local-food"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(4)">
+                    <img src="s5.webp" alt="Dry Apple Chips">
+                    <h3>Dry Apple Chips</h3>
+                    <p class="price">Rs. 650</p>
+                    <p class="seller">by Himalayan Foods</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="product-card"
+                     data-id="5"
+                     data-title="Herbal Tea"
+                     data-price="450"
+                     data-seller="Green Hills"
+                     data-image="a1.jpg"
+                     data-category="herbs"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(5)">
+                    <img src="a1.jpg" alt="Herbal Tea">
+                    <h3>Herbal Tea</h3>
+                    <p class="price">Rs. 450</p>
+                    <p class="seller">by Green Hills</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="product-card"
+                     data-id="6"
+                     data-title="Woolen Shawl"
+                     data-price="3200"
+                     data-seller="Local Weavers"
+                     data-image="s3.webp"
+                     data-category="clothing"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(6)">
+                    <img src="s3.webp" alt="Woolen Shawl">
+                    <h3>Woolen Shawl</h3>
+                    <p class="price">Rs. 3,200</p>
+                    <p class="seller">by Local Weavers</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="product-card"
+                     data-id="7"
+                     data-title="Organic Honey (Small Jar)"
+                     data-price="450"
+                     data-seller="Mountain Farm"
+                     data-image="a1.jpg"
+                     data-category="local-food"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(7)">
+                    <img src="a1.jpg" alt="Organic Honey Small Jar">
+                    <h3>Organic Honey (Small Jar)</h3>
+                    <p class="price">Rs. 450</p>
+                    <p class="seller">by Mountain Farm</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="product-card"
+                     data-id="8"
+                     data-title="Handmade Basket (Large)"
+                     data-price="1800"
+                     data-seller="Local Artisan"
+                     data-image="s3.webp"
+                     data-category="handmade"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(8)">
+                    <img src="s3.webp" alt="Handmade Basket Large">
+                    <h3>Handmade Basket (Large)</h3>
+                    <p class="price">Rs. 1,800</p>
+                    <p class="seller">by Local Artisan</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="product-card"
+                     data-id="9"
+                     data-title="Wooden Craft (Mini)"
+                     data-price="1500"
+                     data-seller="Craft House"
+                     data-image="a1.jpg"
+                     data-category="art-craft"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(9)">
+                    <img src="a1.jpg" alt="Wooden Craft Mini">
+                    <h3>Wooden Craft (Mini)</h3>
+                    <p class="price">Rs. 1,500</p>
+                    <p class="seller">by Craft House</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div class="product-card"
+                     data-id="10"
+                     data-title="Dry Apple Chips (Family Pack)"
+                     data-price="1200"
+                     data-seller="Himalayan Foods"
+                     data-image="s5.webp"
+                     data-category="local-food"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(10)">
+                    <img src="s5.webp" alt="Dry Apple Chips Family Pack">
+                    <h3>Dry Apple Chips (Family Pack)</h3>
+                    <p class="price">Rs. 1,200</p>
+                    <p class="seller">by Himalayan Foods</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 11 -->
+                <div class="product-card"
+                     data-id="11"
+                     data-title="Organic Honey (Premium)"
+                     data-price="1200"
+                     data-seller="Mountain Farm"
+                     data-image="a1.jpg"
+                     data-category="local-food"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(11)">
+                    <img src="a1.jpg" alt="Organic Honey Premium">
+                    <h3>Organic Honey (Premium)</h3>
+                    <p class="price">Rs. 1,200</p>
+                    <p class="seller">by Mountain Farm</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 12 -->
+                <div class="product-card"
+                     data-id="12"
+                     data-title="Handmade Basket (Small)"
+                     data-price="900"
+                     data-seller="Local Artisan"
+                     data-image="s3.webp"
+                     data-category="handmade"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(12)">
+                    <img src="s3.webp" alt="Handmade Basket Small">
+                    <h3>Handmade Basket (Small)</h3>
+                    <p class="price">Rs. 900</p>
+                    <p class="seller">by Local Artisan</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 13 -->
+                <div class="product-card"
+                     data-id="13"
+                     data-title="Wooden Craft (Premium)"
+                     data-price="3500"
+                     data-seller="Craft House"
+                     data-image="a1.jpg"
+                     data-category="art-craft"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(13)">
+                    <img src="a1.jpg" alt="Wooden Craft Premium">
+                    <h3>Wooden Craft (Premium)</h3>
+                    <p class="price">Rs. 3,500</p>
+                    <p class="seller">by Craft House</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 14 -->
+                <div class="product-card"
+                     data-id="14"
+                     data-title="Dry Apple Chips (Snack Pack)"
+                     data-price="350"
+                     data-seller="Himalayan Foods"
+                     data-image="s5.webp"
+                     data-category="local-food"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(14)">
+                    <img src="s5.webp" alt="Dry Apple Chips Snack Pack">
+                    <h3>Dry Apple Chips (Snack Pack)</h3>
+                    <p class="price">Rs. 350</p>
+                    <p class="seller">by Himalayan Foods</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 15 -->
+                <div class="product-card"
+                     data-id="15"
+                     data-title="Herbal Tea (Mint)"
+                     data-price="500"
+                     data-seller="Green Hills"
+                     data-image="a1.jpg"
+                     data-category="herbs"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(15)">
+                    <img src="a1.jpg" alt="Herbal Tea Mint">
+                    <h3>Herbal Tea (Mint)</h3>
+                    <p class="price">Rs. 500</p>
+                    <p class="seller">by Green Hills</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 16 -->
+                <div class="product-card"
+                     data-id="16"
+                     data-title="Woolen Shawl (Premium)"
+                     data-price="4200"
+                     data-seller="Local Weavers"
+                     data-image="s3.webp"
+                     data-category="clothing"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(16)">
+                    <img src="s3.webp" alt="Woolen Shawl Premium">
+                    <h3>Woolen Shawl (Premium)</h3>
+                    <p class="price">Rs. 4,200</p>
+                    <p class="seller">by Local Weavers</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 17 -->
+                <div class="product-card"
+                     data-id="17"
+                     data-title="Organic Honey (Combo Pack)"
+                     data-price="1600"
+                     data-seller="Mountain Farm"
+                     data-image="a1.jpg"
+                     data-category="local-food"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(17)">
+                    <img src="a1.jpg" alt="Organic Honey Combo Pack">
+                    <h3>Organic Honey (Combo Pack)</h3>
+                    <p class="price">Rs. 1,600</p>
+                    <p class="seller">by Mountain Farm</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- 18 -->
+                <div class="product-card"
+                     data-id="18"
+                     data-title="Handmade Basket (Gift)"
+                     data-price="1400"
+                     data-seller="Local Artisan"
+                     data-image="s3.webp"
+                     data-category="handmade"
+                     data-aos="zoom-in"
+                     data-aos-delay="100"
+                     onclick="openProduct(18)">
+                    <img src="s3.webp" alt="Handmade Basket Gift">
+                    <h3>Handmade Basket (Gift)</h3>
+                    <p class="price">Rs. 1,400</p>
+                    <p class="seller">by Local Artisan</p>
+
+                    <div class="card-actions">
+                        <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!--===========================================================================
+watch section
+================================================================================-->
+
+
+<section class="watch-section" data-aos="fade-up">
+
+    <div class="watch-container">
+
+        <div class="watch-header">
+            <h2><b>Watch content</b></h2>
+            <a href="videos.html" class="watch-more">View All</a>
+        </div>
+
+        <!-- SINGLE VIDEO CARD -->
+        <div class="watch-card" data-aos="zoom-in">
+
+            <div class="watch-thumb">
+                <video src="v1.mp4" controls></video>
+            </div>
+            <div class="watch-info">
+                <h3>How Organic Honey is Made</h3>
+                <p>by Mountain Farm</p>
+            </div>
+        </div>
+
+    </div>
+</section><br><br>
+
+
+
+
+<!-- =======================================================================================
+FOOTER
+======================================================================================= -->
+
+<footer class="footer" data-aos="fade-up">
+
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- LOGO / ABOUT -->
+            <div class="footer-logo">
+                <h3>MySite</h3>
+                <p>
+                    Experience the richness of local culture through traditional foods, artisanal crafts, and handmade products from trusted sellers.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-column" data-aos="fade-up" data-aos-delay="100">
+
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Popular Products</a></li>
+                    <li><a href="#">Watch Content</a></li>
+                </ul>
+            </div>
+
+            <!-- CATEGORIES -->
+            <div class="footer-column" data-aos="fade-up" data-aos-delay="100">
+
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Local Food</a></li>
+                    <li><a href="#">Handmade</a></li>
+                    <li><a href="#">Art & Craft</a></li>
+                    <li><a href="#">Festival Items</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-column footer-contact" data-aos="fade-up" data-aos-delay="100">
+                <h4>Contact</h4>
+                <p>Email: mysite23@gmail.com</p>
+                <p>Phone: +977 9823467319</p>
+                <p>Location: Nepal</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+        
+    </div>
+</footer>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+  AOS.init({
+    duration: 800,
+    easing: "ease-in-out",
+    once: true
+  });
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
