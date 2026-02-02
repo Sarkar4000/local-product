@@ -13,58 +13,51 @@
 <!-- ====================================================
 MAIN NAVBAR
 ======================================================= -->
+<!-- MAIN NAVBAR -->
 <nav class="navbar">
-    <!-- LEFT -->
-    <div class="nav-left">
-        <div class="logo">MySite</div>
-    </div>
+  <div class="nav-left">
+    <div class="logo" onclick="window.location.href='index.html'">MySite</div>
+  </div>
 
-    <!-- CENTER SEARCH -->
-    <div class="nav-center">
-        <input type="text" id="searchInput" placeholder="Search products...">
-    </div>
+  <div class="nav-center">
+    <input type="text" id="searchInput" placeholder="Search products...">
+  </div>
 
-    <!-- RIGHT -->
-    <ul class="nav-links nav-right">
-        <li><a href="#">Wishlist</a></li>
-        <li><a href="cart.html">Cart</a></li>
-        <li><a href="login.html">Login</a></li>
-    </ul>
+  <ul class="nav-links nav-right" id="authNav">
+    <li><a href="#">Wishlist</a></li>
+    <li><a href="cart.html">Cart</a></li>
+
+    <!-- JS will switch Login/Logout here -->
+    <li id="authLinkSlot"></li>
+  </ul>
 </nav>
 
-
-
-
-<!-- ========================================================================================
-SECOND NAVBAR
-============================================================================================-->
-
-
+<!-- SECOND NAVBAR -->
 <nav class="Snavbar">
-    <ul class="nav-links">
-
-        <!-- Categories Dropdown -->
-        <li class="dropdown">
-            <a href="#">Categories</a>
-
-            <ul class="dropdown-menu">
-                <li><a href="#" data-category="local-food">Local Food</a></li>
-                <li><a href="#" data-category="herbs">Herbs</a></li>
-                <li><a href="#" data-category="art-craft">Art & Craft</a></li>
-                <li><a href="#" data-category="traditional">Traditional Items</a></li>
-                <li><a href="#" data-category="clothing">Clothing & Fashion</a></li>
-                <li><a href="#" data-category="agriculture">Agriculture</a></li>
-                <li><a href="#" data-category="accessories">Accessories</a></li>
-                <li><a href="#" data-category="other">Other</a></li>
-            </ul>
-        </li>
-
-        <li><a href="#">Store Location</a></li>
-        <li><a href="#">Help & Service</a></li>
-        <li><a href="#">Deals</a></li>
-
+<ul class="nav-links">
+    <li class="dropdown">
+    <a href="#">Categories</a>
+    <ul class="dropdown-menu">
+        <li><a href="#" data-category="all">All</a></li>
+        <li><a href="#" data-category="local-food">Local Food</a></li>
+        <li><a href="#" data-category="herbs">Herbs</a></li>
+        <li><a href="#" data-category="art-craft">Art & Craft</a></li>
+        <li><a href="#" data-category="traditional">Traditional Items</a></li>
+        <li><a href="#" data-category="clothing">Clothing & Fashion</a></li>
+        <li><a href="#" data-category="agriculture">Agriculture</a></li>
+        <li><a href="#" data-category="accessories">Accessories</a></li>
+        <li><a href="#" data-category="other">Other</a></li>
     </ul>
+    </li>
+
+    <li><a href="#">Store Location</a></li>
+    <li><a href="#">Help & Service</a></li>
+    <li><a href="#">Deals</a></li>
+</ul>
 </nav>
+
+
+
 
 
 <!-- ====================================================================

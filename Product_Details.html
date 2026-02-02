@@ -18,7 +18,173 @@ body {
     background: #f4f8f2;
     color: #222;
     line-height: 1.4;
+    padding-top: 110px;
 }
+/* ==============================
+   NAVBAR (MAIN + SECOND) - FIXED
+   ============================== */
+
+
+/* ===== common navbar ===== */
+.navbar, .Snavbar{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 30px;
+  position: fixed;
+  left: 0;
+  z-index: 1000;
+}
+
+/* ===== main navbar ===== */
+.navbar{
+  top: 0;
+  height: 60px;
+  background: #163202;
+  justify-content: space-between;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+}
+
+/* ===== second navbar ===== */
+.Snavbar{
+  top: 60px;
+  height: 50px;
+  background: #558632;
+  justify-content: flex-start;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  transition: transform 0.35s ease;
+}
+
+/* hide second navbar on scroll down (your old behavior) */
+.Snavbar.hide{
+  transform: translateY(-120%);
+}
+
+/* little compact on scroll */
+.navbar.scrolled{
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+.Snavbar.scrolled{
+  box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+}
+
+/* ===== left/logo ===== */
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo{
+  font-weight: 900;
+  font-size: 20px;
+  color:#fff;
+  cursor:pointer;
+  letter-spacing: 0.5px;
+}
+
+/* ===== center search ===== */
+.nav-center{
+  flex: 1;
+  max-width: 520px;
+  margin: 0 18px;
+  display:flex;
+}
+#searchInput{
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  outline: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+#searchInput::placeholder{
+  color: rgba(255,255,255,0.75);
+}
+#searchInput:focus{
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.45);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.10);
+}
+
+/* ===== links ===== */
+.nav-links{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.nav-links li a{
+  color:#fff;
+  font-size:14px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+.nav-links li a:hover{
+  background: rgba(255,255,255,0.14);
+}
+
+/* right links (main navbar) */
+.nav-right{
+  display:flex;
+  align-items:center;
+}
+
+/* ===== dropdown ===== */
+.dropdown{
+  position: relative;
+}
+.dropdown > a{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.dropdown-menu{
+  position:absolute;
+  top: 46px;
+  left: 0;
+  min-width: 220px;
+  background:#fff;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  display:none;
+  z-index: 2000;
+}
+.dropdown-menu li{
+  margin: 4px 0;
+}
+.dropdown-menu a{
+  display:block;
+  color:#163202 !important;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.dropdown-menu a:hover{
+  background:#e7efe0;
+}
+
+/* show dropdown on hover */
+.dropdown:hover .dropdown-menu{
+  display:block;
+}
+
+/* ===== responsive ===== */
+@media (max-width: 900px){
+  .nav-center{ max-width: 320px; }
+}
+@media (max-width: 700px){
+  .navbar{ padding: 12px 16px; }
+  .Snavbar{ padding: 10px 16px; }
+  .nav-center{ display:none; } /* optional: hide search on very small screens */
+  body{ padding-top: 110px; }
+}
+
 
 /* --------- MAIN PRODUCT SECTION --------- */
 .product-page {
@@ -422,6 +588,62 @@ body {
 
 <div class="product-page" data-aos="fade-up">
 
+
+    
+<!-- ====================================================
+MAIN NAVBAR
+======================================================= -->
+<nav class="navbar">
+    <!-- LEFT -->
+    <div class="nav-left">
+        <div class="logo" onclick="window.location.href='index.html'">MySite</div>
+    </div>
+
+    <!-- CENTER SEARCH -->
+    <div class="nav-center">
+        <input type="text" id="searchInput" placeholder="Search products...">
+
+    </div>
+
+    <!-- RIGHT -->
+    <ul class="nav-links nav-right">
+        <li><a href="#">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li id="authLinkSlot"></li>
+    </ul>
+</nav>
+
+<!-- ====================================================
+SECOND NAVBAR
+======================================================= -->
+<nav class="Snavbar">
+    <ul class="nav-links">
+
+        <li class="dropdown">
+            <a href="#">Categories</a>
+            <ul class="dropdown-menu">
+                <li><a href="products.html?category=all">All</a></li>
+                <li><a href="products.html?category=local-food">Local Food</a></li>
+                <li><a href="products.html?category=herbs">Herbs</a></li>
+                <li><a href="products.html?category=art-craft">Art & Craft</a></li>
+                <li><a href="products.html?category=traditional">Traditional Items</a></li>
+                <li><a href="products.html?category=clothing">Clothing & Fashion</a></li>
+                <li><a href="products.html?category=agriculture">Agriculture</a></li>
+                <li><a href="products.html?category=accessories">Accessories</a></li>
+                <li><a href="products.html?category=other">Other</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#">Store Location</a></li>
+        <li><a href="#">Help & Service</a></li>
+        <li><a href="#">Deals</a></li>
+
+    </ul>
+</nav>
+
+
+
+
     <!-- top section -->
     <div class="product-top" data-aos="fade-up">
         <!-- gallery -->
@@ -583,7 +805,49 @@ body {
     </div>
 </div>
 
+
+
+
 <script>
+/* ---------- SMALL DATA SOURCES (same as products.html fallback) ---------- */
+const STATIC_PRODUCTS = [
+  {id:1,  title:"Organic Honey", price:850,  seller:"Mountain Farm",  image:"a1.jpg",  category:"local-food"},
+  {id:2,  title:"Handmade Basket", price:1200, seller:"Local Artisan",  image:"s3.webp", category:"handmade"},
+  {id:3,  title:"Wooden Craft", price:2500, seller:"Craft House", image:"a1.jpg", category:"art-craft"},
+  {id:4,  title:"Dry Apple Chips", price:650, seller:"Himalayan Foods", image:"s5.webp", category:"local-food"}
+];
+
+const PRODUCTS_KEY = "products";
+const CART_KEY = "cart";
+
+function getProducts(){
+    try { return JSON.parse(localStorage.getItem(PRODUCTS_KEY)) || []; }
+    catch(e){ return []; }
+}
+function getCart(){
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    catch(e){ return []; }
+}
+function saveCart(c){
+    localStorage.setItem(CART_KEY, JSON.stringify(c));
+}
+
+function getProductById(id){
+    const stored = getProducts();
+    let p = stored.find(p => String(p.id) === String(id));
+    if(p) return {
+        id: p.id,
+        title: p.title,
+        price: Number(p.price)||0,
+        seller: p.sellerEmail || "Local Seller",
+        image: p.image || "a1.jpg",
+        category: p.category || "Local Product"
+    };
+    // fallback static
+    p = STATIC_PRODUCTS.find(p => String(p.id) === String(id));
+    return p || null;
+}
+
 /* ---------- IMAGE GALLERY SWITCH ---------- */
 const mainImg = document.getElementById('mainImg');
 const thumbs = document.querySelectorAll('.thumb-row img');
@@ -607,11 +871,6 @@ function renderStars(container, value, max=5){
     container.innerText = starsHTML;
 }
 
-/* ✅ render top stars */
-const topStars = document.getElementById('topStars');
-renderStars(topStars, 5); // visually 5 stars for product view (change if you want)
-document.getElementById('topRatingText').innerText = "(4.7)";
-
 /* ---------- QUANTITY BUTTONS ---------- */
 const qtyVal = document.getElementById('qtyVal');
 document.getElementById('qtyInc').addEventListener('click', () => {
@@ -626,7 +885,7 @@ document.getElementById('qtyDec').addEventListener('click', () => {
 const ratingBtns = document.querySelectorAll('#ratingButtons span');
 const avgNum = document.getElementById('avgNum');
 
-let selectedRating = 5; // ✅ user selected rating for new comment
+let selectedRating = 5;
 
 function updateStars(value) {
     ratingBtns.forEach(star => {
@@ -646,7 +905,6 @@ ratingBtns.forEach(star => {
 /* ---------- COMMENTS ---------- */
 const commentsList = document.getElementById('commentsList');
 
-// sample comments (better text)
 let comments = [
     { user:'Ram', stars:5, text:'Very fresh and tasty. Packing was clean!', date:'12/06/2025' },
     { user:'Sita', stars:4, text:'Good quality. Delivery was a bit late but product is nice.', date:'11/06/2025' },
@@ -683,15 +941,220 @@ document.getElementById('submitReview').addEventListener('click', () => {
     const text = input.value.trim();
     if(!text) return;
 
-    const today = new Date().toLocaleDateString('en-GB'); // dd/mm/yyyy
+    const today = new Date().toLocaleDateString('en-GB');
     const newC = { user:'You', stars: selectedRating, text, date: today };
     addComment(newC);
 
     input.value = '';
 });
+
+/* ---------- ADD TO CART + BUY NOW ---------- */
+const buyBtn  = document.querySelector('.buy-btn');
+const cartBtn = document.querySelector('.cart-btn');
+
+function getProductIdFromUrl(){
+    const params = new URLSearchParams(window.location.search);
+    return params.get("id");
+}
+
+const currentId = getProductIdFromUrl();
+const productData = currentId ? getProductById(currentId) : null;
+
+function hydrateProduct(){
+    if(!productData) return;
+
+    // title, price, seller, category
+    document.querySelector('.info h1').textContent = productData.title;
+    document.querySelector('.price').textContent = "Rs " + productData.price;
+    document.querySelector('.seller').textContent = "Seller: " + productData.seller;
+    document.querySelector('.category').textContent = "Category: " + (productData.category || "Local Product");
+
+    // main image + thumbs (simple: use same image for now)
+    mainImg.src = productData.image;
+    thumbs.forEach(t => t.src = productData.image);
+}
+hydrateProduct();
+
+function addCurrentToCart(){
+    if(!productData) return alert("Product not found.");
+    const qty = Number(qtyVal.innerText) || 1;
+
+    const cart = getCart();
+    const existing = cart.find(i => String(i.id) === String(productData.id));
+
+    if(existing){
+        existing.qty += qty;
+    }else{
+        cart.push({
+            id: productData.id,
+            title: productData.title,
+            price: productData.price,
+            seller: productData.seller,
+            image: productData.image,
+            qty: qty
+        });
+    }
+    saveCart(cart);
+}
+
+cartBtn.addEventListener("click", (e)=>{
+    e.preventDefault();
+    addCurrentToCart();
+    alert("Added to cart.");
+});
+
+buyBtn.addEventListener("click", (e)=>{
+    e.preventDefault();
+    addCurrentToCart();
+    // mark this as buy-now single flow
+    localStorage.setItem("buyNowItem", JSON.stringify({
+        id: productData.id,
+        title: productData.title,
+        price: productData.price,
+        seller: productData.seller,
+        image: productData.image,
+        qty: Number(qtyVal.innerText)||1
+    }));
+    window.location.href = "buy-now.html";
+});
 </script>
 
+
+<script>
+function logout() {
+  localStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
+
+
+
+
+
+const CURRENT_KEY = "currentUser";
+
+function getCurrentUser(){
+  try { return JSON.parse(localStorage.getItem(CURRENT_KEY) || "null"); }
+  catch(e){ return null; }
+}
+
+function logout(){
+  localStorage.removeItem(CURRENT_KEY);
+  window.location.href = "login.html";
+}
+
+function renderAuthLink(){
+  const slot = document.getElementById("authLinkSlot");
+  if(!slot) return;
+
+  const me = getCurrentUser();
+  slot.innerHTML = me
+    ? `<a href="#" onclick="logout()" style="color:#fff;text-decoration:none;">Logout</a>`
+    : `<a href="login.html" style="color:#fff;text-decoration:none;">Login</a>`;
+}
+
+document.addEventListener("DOMContentLoaded", renderAuthLink);
+</script>
+
+
+
+
+<script>
+/* =========================
+   LOGIN / LOGOUT SWITCH
+========================= */
+const CURRENT_KEY = "currentUser";
+
+function getCurrentUser(){
+  try {
+    return JSON.parse(localStorage.getItem(CURRENT_KEY) || "null");
+  } catch(e){
+    return null;
+  }
+}
+
+function logout(){
+  localStorage.removeItem(CURRENT_KEY);
+  window.location.href = "login.html";
+}
+
+function renderAuthLink(){
+  const slot = document.getElementById("authLinkSlot");
+  if(!slot) return;
+
+  const user = getCurrentUser();
+
+  slot.innerHTML = user
+    ? `<a href="#" onclick="logout()">Logout</a>`
+    : `<a href="login.html">Login</a>`;
+}
+
+document.addEventListener("DOMContentLoaded", renderAuthLink);
+</script>
+
+
+
+<script>
+/* =========================
+   SEARCH BAR (Product Details)
+   - Enter → redirect to products.html?search=...
+   - Also supports typing and pressing Enter
+========================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const searchInput = document.getElementById("searchInput");
+  if(!searchInput) return;
+
+  // If there is ?search= in URL, show it in input (optional)
+  const params = new URLSearchParams(window.location.search);
+  const existingSearch = params.get("search");
+  if(existingSearch) searchInput.value = existingSearch;
+
+  searchInput.addEventListener("keydown", (e) => {
+    if(e.key === "Enter"){
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if(!q) return;
+      window.location.href = `products.html?search=${encodeURIComponent(q)}&category=all`;
+    }
+  });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let lastScrollTop = 0;
+  const mainNavbar = document.querySelector(".navbar");
+  const secondNavbar = document.querySelector(".Snavbar");
+
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (scrollTop > 10) {
+      mainNavbar.classList.add("scrolled");
+      secondNavbar.classList.add("scrolled");
+    } else {
+      mainNavbar.classList.remove("scrolled");
+      secondNavbar.classList.remove("scrolled");
+    }
+
+    if (scrollTop > lastScrollTop && scrollTop > 100) {
+      secondNavbar.classList.add("hide");
+    } else {
+      secondNavbar.classList.remove("hide");
+    }
+
+    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+  });
+});
+</script>
+
+
+
+
+
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+
 <script>
 AOS.init({
     duration: 800,

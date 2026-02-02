@@ -1087,7 +1087,16 @@ function renderAll(){
 /* init */
 renderAll();
 showSection("overview");
+
 </script>
+
+<script>
+function logout() {
+  localStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
+</script>
+
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
@@ -1097,6 +1106,8 @@ AOS.init({
   once: true
 });
 </script>
+
+
 
 </body>
 </html>

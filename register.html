@@ -209,8 +209,23 @@ button {
 
 </div>
 
-
 <script>
+
+    
+const USERS_KEY = "users";
+const CURRENT_KEY = "currentUser";
+
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveUsers(list){
+  localStorage.setItem(USERS_KEY, JSON.stringify(list));
+}
+function setCurrentUser(u){
+  localStorage.setItem(CURRENT_KEY, JSON.stringify(u));
+}
+
 document.getElementById("registerForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -224,42 +239,69 @@ document.getElementById("registerForm").addEventListener("submit", function (e) 
     error.style.color = "red";
     error.textContent = "";
 
-    // 1️⃣ Empty field check
     if (!name || !email || !password || !confirmPassword) {
         error.textContent = "All fields are required.";
         return;
     }
 
-    // 2️⃣ Email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
         error.textContent = "Please enter a valid email address.";
         return;
     }
 
-    // 3️⃣ Password length
     if (password.length < 8) {
         error.textContent = "Password must be at least 8 characters long.";
         return;
     }
 
-    // 4️⃣ Confirm password match
     if (password !== confirmPassword) {
         error.textContent = "Confirm password does not match.";
         return;
     }
 
-    // 5️⃣ Role check
     if (!role) {
         error.textContent = "Please select a role (Buyer or Seller).";
         return;
     }
 
-    // ✅ Success
+    const users = getUsers();
+    if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        error.textContent = "Email is already registered.";
+        return;
+    }
+
+    const now = new Date().toISOString().substring(0,10);
+
+    const newUser = {
+        id: Date.now(),
+        name,
+        email,
+        password,          // ⚠ plain for now (frontend demo)
+        role: role.value,  // "buyer" or "seller"
+        status: "active",
+        joinedAt: now
+    };
+
+    users.push(newUser);
+    saveUsers(users);
+    setCurrentUser(newUser);
+
     error.style.color = "green";
-    error.textContent = "Registration successful (Demo mode)";
+    error.textContent = "Registration successful! Redirecting...";
+
+    setTimeout(() => {
+        if (newUser.role === "seller") {
+            window.location.href = "seller-dashboard.html";
+        } else {
+            window.location.href = "index.html";
+        }
+    }, 800);
 });
 </script>
+
+
+
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
   AOS.init({

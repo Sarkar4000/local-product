@@ -178,12 +178,17 @@ a{text-decoration:none;color:inherit}
 
     <div class="toprow">
       <div class="h1" id="pageTitle">Overview</div>
-      <div class="profile">
-        <div class="avatar" id="ava">A</div>
-        <div class="pmeta">
-          <b id="adminName">Admin</b>
-          <span id="adminEmail">admin@email.com</span>
+
+      <!-- profile + LOGOUT button -->
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="profile">
+          <div class="avatar" id="ava">A</div>
+          <div class="pmeta">
+            <b id="adminName">Admin</b>
+            <span id="adminEmail">admin@email.com</span>
+          </div>
         </div>
+        <button class="btn secondary" onclick="logout()">Logout</button>
       </div>
     </div>
 
@@ -371,7 +376,7 @@ a{text-decoration:none;color:inherit}
 
 <script>
 /* =========================
-  AUTH (demo-safe admin)
+  AUTH (admin-only)
 ========================= */
 const CURRENT_KEY = "currentUser";
 function getCurrentUser(){
@@ -383,15 +388,19 @@ function setCurrentUser(u){
 }
 
 let me = getCurrentUser();
-// For demo: if not admin, create demo admin.
-if(!me || me.role !== "admin"){
-  me = { name:"Admin", email:"admin@rehub.com", role:"admin" };
-  setCurrentUser(me);
+
+// redirect if not logged in
+if(!me){
+  window.location.href = "login.html";
+} else if(me.role !== "admin"){
+  // logged in but not admin → send away
+  alert("Only admin can access the admin dashboard.");
+  window.location.href = "index.html";
 }
 
-document.getElementById("adminName").textContent = me.name || "Admin";
-document.getElementById("adminEmail").textContent = me.email || "";
-document.getElementById("ava").textContent = (me.name || "A").trim()[0].toUpperCase();
+document.getElementById("adminName").textContent = me?.name || "Admin";
+document.getElementById("adminEmail").textContent = me?.email || "";
+document.getElementById("ava").textContent = (me?.name || "A").trim()[0].toUpperCase();
 
 /* =========================
   STORAGE
@@ -439,21 +448,21 @@ function seedDemoData(){
   if(users.length === 0){
     const now = new Date().toISOString().substring(0,10);
     users = [
-      {id:1, name:"Admin", email:"admin@rehub.com", role:"admin", status:"active", joinedAt:now},
-      {id:2, name:"Ram Laal", email:"ramlaal123@gmail.com", role:"seller", status:"active", joinedAt:now},
-      {id:3, name:"Local Farmer", email:"farmer@example.com", role:"seller", status:"active", joinedAt:now},
-      {id:4, name:"Sandesh Rana", email:"sandesh@example.com", role:"buyer", status:"active", joinedAt:now},
-      {id:5, name:"Demo Buyer", email:"buyer@example.com", role:"buyer", status:"active", joinedAt:now}
+      {id:1, name:"Admin",        email:"admin@rehub.com",     role:"admin",  status:"active", joinedAt:now},
+      {id:2, name:"Ram Laal",     email:"ramlaal123@gmail.com",role:"seller", status:"active", joinedAt:now},
+      {id:3, name:"Local Farmer", email:"farmer@example.com",  role:"seller", status:"active", joinedAt:now},
+      {id:4, name:"Sandesh Rana", email:"sandesh@example.com", role:"buyer",  status:"active", joinedAt:now},
+      {id:5, name:"Demo Buyer",   email:"buyer@example.com",   role:"buyer",  status:"active", joinedAt:now}
     ];
     saveUsers(users);
   }
 
-  // Products (keep whatever already exists; this is just optional)
+  // Products (optional demo)
   let products = getProducts();
   if(products.length === 0){
     products = [
       {id:101,sellerEmail:"ramlaal123@gmail.com",title:"Organic Honey",price:850,category:"local-food",stock:30,image:"",sold:12,views:546},
-      {id:102,sellerEmail:"farmer@example.com",title:"Dry Apple Chips",price:650,category:"local-food",stock:18,image:"",sold:15,views:180},
+      {id:102,sellerEmail:"farmer@example.com",  title:"Dry Apple Chips",price:650,category:"local-food",stock:18,image:"",sold:15,views:180},
     ];
     saveProducts(products);
   }
@@ -474,8 +483,8 @@ function seedDemoData(){
   let reports = getReports();
   if(reports.length === 0){
     reports = [
-      {id:"RP1", fromEmail:"sandesh@example.com", type:"Product Issue", message:"The product image is not loading.", createdAt:"2025-01-02", status:"open"},
-      {id:"RP2", fromEmail:"buyer@example.com", type:"Delivery Issue", message:"Order OD1002 was delayed by 2 days.", createdAt:"2025-01-04", status:"open"}
+      {id:"RP1", fromEmail:"sandesh@example.com", type:"Product Issue",  message:"The product image is not loading.",    createdAt:"2025-01-02", status:"open"},
+      {id:"RP2", fromEmail:"buyer@example.com",   type:"Delivery Issue", message:"Order OD1002 was delayed by 2 days.", createdAt:"2025-01-04", status:"open"}
     ];
     saveReports(reports);
   }
@@ -781,7 +790,7 @@ function buildActivities(){
     });
   });
 
-  // Sort roughly by date desc (string compare is fine for demo)
+  // Sort roughly by date desc
   acts.sort((a,b)=> (b.date||"") > (a.date||"") ? 1 : -1);
 
   return acts;
@@ -859,6 +868,13 @@ document.getElementById("seedBtn").addEventListener("click", seedDemoData);
 
 renderAll();
 showSection("overview");
+</script>
+
+<script>
+function logout() {
+  localStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
 </script>
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>

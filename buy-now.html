@@ -106,6 +106,8 @@ h1{color:#163202;}
   </div>
 </div>
 
+
+
 <script>
 const CART_KEY = "cart";
 
@@ -118,6 +120,7 @@ function saveCart(cart){
 }
 
 function render(){
+  hydrateFromBuyNow(); 
   const cart = getCart();
   const list = document.getElementById("list");
 
@@ -168,6 +171,21 @@ function updateTotal(){
   document.getElementById("total").textContent = total;
 }
 
+const ORDERS_KEY = "orders";
+const CURRENT_KEY = "currentUser";
+
+function getOrders(){
+  try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveOrders(list){
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+}
+function getCurrentUser(){
+  try { return JSON.parse(localStorage.getItem(CURRENT_KEY) || "null"); }
+  catch(e){ return null; }
+}
+
 function placeOrder(){
   const cart = getCart();
   const selected = new Set(selectedIds());
@@ -182,18 +200,45 @@ function placeOrder(){
 
   if(!name || !phone || !address) return alert("Fill Name, Phone, Address.");
 
-  // total for selected
   let items = 0, total = 0;
+  const orderItems = [];
+  const user = getCurrentUser();
+
   cart.forEach(item => {
     if(selected.has(String(item.id))){
       items += item.qty;
       total += item.price * item.qty;
+      orderItems.push({
+        title: item.title,
+        qty: item.qty,
+        price: item.price,
+        seller: item.seller || "-"
+      });
     }
   });
 
+  const orders = getOrders();
+  const newOrderId = "OD" + (1000 + orders.length + 1);
+  const today = new Date().toISOString().substring(0,10);
+
+  orders.push({
+    id: newOrderId,
+    sellerEmail: orderItems[0]?.seller || "-",   // later backend will use real seller emails
+    customerName: name,
+    buyerEmail: user?.email || "",
+    date: today,
+    total: total,
+    items: orderItems,
+    comment: "",          // later: collect from user
+    status: "pending",
+    phone,
+    address,
+    payment
+  });
+  saveOrders(orders);
+
   alert(`✅ Order Placed!\n\nName: ${name}\nPhone: ${phone}\nPayment: ${payment}\n\nItems: ${items}\nTotal: Rs. ${total}`);
 
-  // remove only selected from cart
   const remaining = cart.filter(item => !selected.has(String(item.id)));
   saveCart(remaining);
 
@@ -205,7 +250,45 @@ function goBack(){
 }
 
 render();
+
+function hydrateFromBuyNow(){
+  const raw = localStorage.getItem("buyNowItem");
+  if(!raw) return;
+
+  try{
+    const item = JSON.parse(raw);
+    let cart = getCart();
+    const existing = cart.find(p => String(p.id) === String(item.id));
+
+    if(existing){
+      existing.qty += item.qty || 1;
+    }else{
+      cart.push({
+        id: item.id,
+        title: item.title,
+        price: Number(item.price) || 0,
+        image: item.image || "a1.jpg",
+        seller: item.seller || "Local Seller",
+        qty: item.qty || 1
+      });
+    }
+
+    saveCart(cart);
+  }catch(e){
+    console.error("Error using buyNowItem", e);
+  }
+
+  localStorage.removeItem("buyNowItem");
+}
 </script>
+
+<script>
+function logout() {
+  localStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
+</script>
+
 
 </body>
 </html>

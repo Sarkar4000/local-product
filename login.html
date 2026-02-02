@@ -230,8 +230,18 @@ button:hover {
     </div>
 
 </div>
-
 <script>
+const USERS_KEY = "users";
+const CURRENT_KEY = "currentUser";
+
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function setCurrentUser(u){
+  localStorage.setItem(CURRENT_KEY, JSON.stringify(u));
+}
+
 document.getElementById("loginForm").addEventListener("submit", function(e){
     e.preventDefault();
 
@@ -239,20 +249,39 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
     let pass = document.getElementById("password").value.trim();
     let error = document.getElementById("error");
 
+    error.style.color = "red";
+    error.textContent = "";
+
     if(email === "" || pass === ""){
         error.textContent = "All fields are required.";
         return;
     }
 
-    if(pass.length < 8){
-        error.textContent = "Password must be at least 8 characters.";
+    const users = getUsers();
+    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
+
+    if(!user){
+        error.textContent = "Invalid email or password.";
         return;
     }
 
+    setCurrentUser(user);
+
     error.style.color = "green";
-    error.textContent = "Login successful (demo)";
+    error.textContent = "Login successful, redirecting...";
+
+    setTimeout(() => {
+        if (user.role === "admin") {
+            window.location.href = "admin-dashboard.html";
+        } else if (user.role === "seller") {
+            window.location.href = "seller-dashboard.html";
+        } else {
+            window.location.href = "index.html";
+        }
+    }, 700);
 });
 </script>
+
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>

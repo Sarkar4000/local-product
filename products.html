@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products</title>
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== PAGE-SPECIFIC STYLES (reusing your existing ones) ===== */
+
+.products-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.products-toolbar small {
+    font-size: 12px;
+    color: #666;
+}
+
+#productsTitle {
+    font-size: 22px;
+    color: #163202;
+}
+
+#categorySelect {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+}
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ====================================================
+MAIN NAVBAR
+======================================================= -->
+<nav class="navbar">
+    <!-- LEFT -->
+    <div class="nav-left">
+        <div class="logo" onclick="window.location.href='index.html'">MySite</div>
+    </div>
+
+    <!-- CENTER SEARCH -->
+    <div class="nav-center">
+        <input type="text" id="searchInput" placeholder="Search products...">
+    </div>
+
+    <!-- RIGHT -->
+    <ul class="nav-links nav-right" id="authNav">
+    <li><a href="#">Wishlist</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li id="authLinkSlot"></li>
+</ul>
+
+</nav>
+
+<!-- ========================================================================================
+SECOND NAVBAR
+============================================================================================-->
+<nav class="Snavbar">
+    <ul class="nav-links">
+
+        <!-- Categories Dropdown -->
+        <li class="dropdown">
+            <a href="#">Categories</a>
+
+            <ul class="dropdown-menu">
+                <li><a href="#" data-category="all">All</a></li>
+                <li><a href="#" data-category="local-food">Local Food</a></li>
+                <li><a href="#" data-category="herbs">Herbs</a></li>
+                <li><a href="#" data-category="art-craft">Art & Craft</a></li>
+                <li><a href="#" data-category="traditional">Traditional Items</a></li>
+                <li><a href="#" data-category="clothing">Clothing & Fashion</a></li>
+                <li><a href="#" data-category="agriculture">Agriculture</a></li>
+                <li><a href="#" data-category="accessories">Accessories</a></li>
+                <li><a href="#" data-category="other">Other</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#">Store Location</a></li>
+        <li><a href="#">Help & Service</a></li>
+        <li><a href="#">Deals</a></li>
+
+    </ul>
+</nav>
+
+
+<!-- =====================================================================================
+ALL PRODUCTS SECTION (ONLY PRODUCTS)
+========================================================================================== -->
+<section class="popular-products" data-aos="fade-up">
+
+    <div class="popular-products-container">
+
+        <div class="products-header">
+            <div class="products-toolbar">
+                <h2 id="productsTitle">All Products</h2>
+                <small id="resultInfo"></small>
+            </div>
+
+            <div>
+                <select id="categorySelect">
+                    <option value="all">All Categories</option>
+                    <option value="local-food">Local Food</option>
+                    <option value="herbs">Herbs</option>
+                    <option value="art-craft">Art & Craft</option>
+                    <option value="traditional">Traditional Items</option>
+                    <option value="clothing">Clothing & Fashion</option>
+                    <option value="agriculture">Agriculture</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="handmade">Handmade</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- SCROLLABLE PRODUCTS -->
+        <div class="products-wrapper">
+            <div id="productsGrid" class="products-grid">
+                <!-- JS will inject product cards here -->
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =======================================================================================
+FOOTER (same style as index)
+======================================================================================= -->
+<footer class="footer" data-aos="fade-up">
+
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- LOGO / ABOUT -->
+            <div class="footer-logo">
+                <h3>MySite</h3>
+                <p>
+                    Experience the richness of local culture through traditional foods, artisanal crafts, and handmade products from trusted sellers.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-column" data-aos="fade-up" data-aos-delay="100">
+
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="#">Popular Products</a></li>
+                    <li><a href="videos.html">Watch Content</a></li>
+                </ul>
+            </div>
+
+            <!-- CATEGORIES -->
+            <div class="footer-column" data-aos="fade-up" data-aos-delay="100">
+
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Local Food</a></li>
+                    <li><a href="#">Handmade</a></li>
+                    <li><a href="#">Art & Craft</a></li>
+                    <li><a href="#">Festival Items</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-column footer-contact" data-aos="fade-up" data-aos-delay="100">
+                <h4>Contact</h4>
+                <p>Email: mysite23@gmail.com</p>
+                <p>Phone: +977 9823467319</p>
+                <p>Location: Nepal</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+        
+    </div>
+</footer>
+
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 800,
+  easing: "ease-in-out",
+  once: true
+});
+</script>
+
+<script>
+/* =========================================================================================
+   NAVBAR SCROLL EFFECT (same as index)
+========================================================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+    let lastScrollTop = 0;
+    const mainNavbar = document.querySelector(".navbar");
+    const secondNavbar = document.querySelector(".Snavbar");
+
+    window.addEventListener("scroll", () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (scrollTop > 10) {
+            mainNavbar.classList.add("scrolled");
+            secondNavbar.classList.add("scrolled");
+        } else {
+            mainNavbar.classList.remove("scrolled");
+            secondNavbar.classList.remove("scrolled");
+        }
+
+        if (scrollTop > lastScrollTop && scrollTop > 100) {
+            secondNavbar.classList.add("hide");
+        } else {
+            secondNavbar.classList.remove("hide");
+        }
+
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+    });
+
+    initProductsPage();
+});
+
+/* =========================================================================================
+   DATA: STATIC DEMO PRODUCTS (SAME AS INDEX POPULAR SECTION)
+========================================================================================= */
+const STATIC_PRODUCTS = [
+  {id:1,  title:"Organic Honey",                     price:850,  seller:"Mountain Farm",  image:"a1.jpg",  category:"local-food"},
+  {id:2,  title:"Handmade Basket",                  price:1200, seller:"Local Artisan",  image:"s3.webp", category:"handmade"},
+  {id:3,  title:"Wooden Craft",                     price:2500, seller:"Craft House",    image:"a1.jpg",  category:"art-craft"},
+  {id:4,  title:"Dry Apple Chips",                  price:650,  seller:"Himalayan Foods",image:"s5.webp", category:"local-food"},
+  {id:5,  title:"Herbal Tea",                       price:450,  seller:"Green Hills",    image:"a1.jpg",  category:"herbs"},
+  {id:6,  title:"Woolen Shawl",                     price:3200, seller:"Local Weavers",  image:"s3.webp", category:"clothing"},
+  {id:7,  title:"Organic Honey (Small Jar)",        price:450,  seller:"Mountain Farm",  image:"a1.jpg",  category:"local-food"},
+  {id:8,  title:"Handmade Basket (Large)",          price:1800, seller:"Local Artisan",  image:"s3.webp", category:"handmade"},
+  {id:9,  title:"Wooden Craft (Mini)",              price:1500, seller:"Craft House",    image:"a1.jpg",  category:"art-craft"},
+  {id:10, title:"Dry Apple Chips (Family Pack)",    price:1200, seller:"Himalayan Foods",image:"s5.webp", category:"local-food"},
+  {id:11, title:"Organic Honey (Premium)",          price:1200, seller:"Mountain Farm",  image:"a1.jpg",  category:"local-food"},
+  {id:12, title:"Handmade Basket (Small)",          price:900,  seller:"Local Artisan",  image:"s3.webp", category:"handmade"},
+  {id:13, title:"Wooden Craft (Premium)",           price:3500, seller:"Craft House",    image:"a1.jpg",  category:"art-craft"},
+  {id:14, title:"Dry Apple Chips (Snack Pack)",     price:350,  seller:"Himalayan Foods",image:"s5.webp", category:"local-food"},
+  {id:15, title:"Herbal Tea (Mint)",                price:500,  seller:"Green Hills",    image:"a1.jpg",  category:"herbs"},
+  {id:16, title:"Woolen Shawl (Premium)",           price:4200, seller:"Local Weavers",  image:"s3.webp", category:"clothing"},
+  {id:17, title:"Organic Honey (Combo Pack)",       price:1600, seller:"Mountain Farm",  image:"a1.jpg",  category:"local-food"},
+  {id:18, title:"Handmade Basket (Gift)",           price:1400, seller:"Local Artisan",  image:"s3.webp", category:"handmade"},
+];
+
+/* =========================================================================================
+   LOAD PRODUCTS FROM localStorage (seller dashboard)
+========================================================================================= */
+const PRODUCTS_KEY = "products";
+function normalizeCategory(c){
+    if(!c) return "other";
+    c = c.toLowerCase();
+
+    if(c.includes("local food"))   return "local-food";
+    if(c.includes("handmade"))     return "handmade";
+    if(c.includes("art"))          return "art-craft";
+    if(c.includes("festival"))     return "traditional";
+    if(c.includes("herb"))         return "herbs";
+    if(c.includes("cloth") || c.includes("shawl")) return "clothing";
+    if(c.includes("agri"))         return "agriculture";
+    if(c.includes("access"))       return "accessories";
+
+    return c.replace(/\s+/g, "-"); // fallback
+}
+
+function getStoredProducts(){
+    try {
+        const arr = JSON.parse(localStorage.getItem(PRODUCTS_KEY)) || [];
+        return arr.map(p => ({
+            id: p.id,
+            title: p.title || "Local Product",
+            price: Number(p.price) || 0,
+            seller: p.sellerEmail || "Local Seller",
+            image: p.image || "a1.jpg",
+            category: normalizeCategory(p.category || "other")
+        }));
+    } catch(err){
+        return [];
+    }
+}
+
+
+/* =========================================================================================
+   CART (same logic as index)
+========================================================================================= */
+const CART_KEY = "cart";
+
+function getCart() {
+    try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch (err) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function addToCart(event, btn) {
+    event.stopPropagation(); // prevent opening product page
+
+    const card = btn.closest(".product-card");
+
+    const product = {
+        id: card.dataset.id,
+        title: card.dataset.title,
+        price: Number(card.dataset.price),
+        seller: card.dataset.seller,
+        image: card.dataset.image,
+        qty: 1
+    };
+
+    const cart = getCart();
+    const existing = cart.find(item => String(item.id) === String(product.id));
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(product);
+    }
+
+    saveCart(cart);
+    alert(`✅ Added to cart: ${product.title}`);
+}
+
+function buyNow(event, btn) {
+    event.stopPropagation();
+
+    const card = btn.closest(".product-card");
+
+    const product = {
+        id: card.dataset.id,
+        title: card.dataset.title,
+        price: Number(card.dataset.price),
+        seller: card.dataset.seller,
+        image: card.dataset.image,
+        qty: 1
+    };
+
+    localStorage.setItem("buyNowItem", JSON.stringify(product));
+    window.location.href = "buy-now.html";
+}
+
+/* =========================================================================================
+   OPEN PRODUCT DETAILS
+========================================================================================= */
+function openProduct(id){
+    window.location.href = `Product_Details.html?id=${id}`;
+}
+
+/* =========================================================================================
+   MAIN PAGE LOGIC
+========================================================================================= */
+function initProductsPage(){
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const productsGrid = document.getElementById("productsGrid");
+    const titleEl = document.getElementById("productsTitle");
+    const resultInfo = document.getElementById("resultInfo");
+
+    const storedProducts = getStoredProducts();
+    const allProducts = [...STATIC_PRODUCTS, ...storedProducts];
+
+    let currentSearch = "";
+    let currentCategory = "all";
+
+    // Read filters from URL (?search=&category=)
+    const params = new URLSearchParams(window.location.search);
+    const urlSearch = params.get("search");
+    const urlCategory = params.get("category");
+
+    if (urlSearch) {
+        currentSearch = urlSearch.toLowerCase();
+        if (searchInput) searchInput.value = urlSearch;
+    }
+
+    if (urlCategory) {
+        currentCategory = urlCategory;
+        if (categorySelect) categorySelect.value = urlCategory;
+    }
+
+    function applyFilters(){
+        let filtered = allProducts.slice();
+
+        if (currentCategory && currentCategory !== "all") {
+            filtered = filtered.filter(p => (p.category || "").toLowerCase() === currentCategory.toLowerCase());
+        }
+
+        if (currentSearch && currentSearch.trim() !== "") {
+            const sv = currentSearch.trim();
+            filtered = filtered.filter(p =>
+                p.title.toLowerCase().includes(sv) ||
+                p.seller.toLowerCase().includes(sv)
+            );
+        }
+
+        // Update title
+        if (currentCategory !== "all") {
+            const niceCat = categorySelect.options[categorySelect.selectedIndex]?.text || "Filtered";
+            titleEl.textContent = niceCat + " Products";
+        } else {
+            titleEl.textContent = "All Products";
+        }
+
+        // Result text
+        resultInfo.textContent = filtered.length > 0
+          ? `Showing ${filtered.length} product(s)`
+          : "";
+
+        // Render cards
+        if (filtered.length === 0){
+            productsGrid.innerHTML = `<div class="empty-state">No products found for this filter.</div>`;
+            return;
+        }
+
+        productsGrid.innerHTML = filtered.map(p => `
+            <div class="product-card"
+                 data-id="${p.id}"
+                 data-title="${p.title}"
+                 data-price="${p.price}"
+                 data-seller="${p.seller}"
+                 data-image="${p.image}"
+                 data-category="${p.category}"
+                 onclick="openProduct('${p.id}')">
+
+                <img src="${p.image}" alt="${p.title}">
+                <h3>${p.title}</h3>
+                <p class="price">Rs. ${p.price}</p>
+                <p class="seller">by ${p.seller}</p>
+
+                <div class="card-actions">
+                    <button class="add-cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                    <button class="buy-now-btn" onclick="buyNow(event, this)">Buy Now</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // Search input
+    if (searchInput){
+        searchInput.addEventListener("keyup", () => {
+            currentSearch = searchInput.value.toLowerCase();
+            applyFilters();
+        });
+    }
+
+    // Category select
+    if (categorySelect){
+        categorySelect.addEventListener("change", () => {
+            currentCategory = categorySelect.value;
+            applyFilters();
+        });
+    }
+
+    // Dropdown menu from second navbar
+    document.querySelectorAll(".dropdown-menu a").forEach(link => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const cat = link.dataset.category || "all";
+            currentCategory = cat;
+            if (categorySelect) categorySelect.value = cat;
+            applyFilters();
+        });
+    });
+
+    // Initial render 7
+    applyFilters();
+}
+</script>
+
+<script>
+function logout() {
+  localStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
+
+
+
+
+
+
+const CURRENT_KEY = "currentUser";
+
+function getCurrentUser(){
+  try { return JSON.parse(localStorage.getItem(CURRENT_KEY) || "null"); }
+  catch(e){ return null; }
+}
+
+function logout(){
+  localStorage.removeItem(CURRENT_KEY);
+  window.location.href = "login.html";
+}
+
+function renderAuthLink(){
+  const slot = document.getElementById("authLinkSlot");
+  if(!slot) return;
+
+  const me = getCurrentUser();
+  slot.innerHTML = me
+    ? `<a href="#" onclick="logout()">Logout</a>`
+    : `<a href="login.html">Login</a>`;
+}
+
+document.addEventListener("DOMContentLoaded", renderAuthLink);
+</script>
+
+
+
+</body>
+</html>
